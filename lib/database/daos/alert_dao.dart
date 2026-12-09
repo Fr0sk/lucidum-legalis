@@ -6,7 +6,7 @@ part 'alert_dao.g.dart';
 
 @DriftAccessor(tables: [Alerts])
 class AlertDao extends DatabaseAccessor<UserDatabase> with _$AlertDaoMixin {
-  AlertDao(UserDatabase db) : super(db);
+  AlertDao(super.db);
 
   // Creates
   Future<int> insertAlert(Insertable<Alert> alert) =>

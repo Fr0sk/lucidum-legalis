@@ -5,8 +5,7 @@ class _LawsuitesTab extends StatefulWidget {
   final List<Lawsuite> lawsuites;
 
   const _LawsuitesTab(
-      {Key? key, this.lawsuites = const [], required this.clientId})
-      : super(key: key);
+      {super.key, this.lawsuites = const [], required this.clientId});
 
   @override
   State<_LawsuitesTab> createState() => _LawsuitesTabState();

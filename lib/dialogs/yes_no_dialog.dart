@@ -14,15 +14,15 @@ class YesNoDialog {
     dialog = AwesomeDialog(
       width: 400,
       context: context,
-      dialogType: DialogType.QUESTION,
-      animType: AnimType.BOTTOMSLIDE,
+      dialogType: DialogType.question,
+      animType: AnimType.bottomSlide,
       body: Column(
         children: [
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Text(
               title,
-              style: Theme.of(context).textTheme.headline6,
+              style: Theme.of(context).textTheme.titleLarge,
             ),
           ),
           Padding(

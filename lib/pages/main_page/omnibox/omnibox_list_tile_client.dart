@@ -10,12 +10,11 @@ class OmniboxListTileClient extends OmniboxListTileBase {
   final List<StringMatch> matches;
 
   OmniboxListTileClient(
-      {Key? key,
+      {super.key,
       required this.client,
-      void Function()? onPressed,
+      super.onPressed,
       bool selected = false,
-      this.matches = const []})
-      : super(key: key, onPressed: onPressed);
+      this.matches = const []});
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +24,7 @@ class OmniboxListTileClient extends OmniboxListTileBase {
         leading: IconUtils.clientIcon(client.type),
         title: child,
         onTap: onPressed,
-        tileColor: isSelected ? Theme.of(context).selectedRowColor : null,
+        tileColor: isSelected ? Colors.blue[100] : null,
       ),
       child: MatchedText(
         text: client.name,

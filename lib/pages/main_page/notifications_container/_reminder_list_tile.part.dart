@@ -2,7 +2,7 @@ part of 'notifications_container.dart';
 
 class _ReminderListTile extends StatelessWidget {
   final Alert reminder;
-  const _ReminderListTile({Key? key, required this.reminder}) : super(key: key);
+  const _ReminderListTile({super.key, required this.reminder});
 
   @override
   Widget build(BuildContext context) {
@@ -28,8 +28,9 @@ class _ReminderListTile extends StatelessWidget {
 
     return ListTile(
       title: Badge(
-        position: BadgePosition.topStart(top: 0),
-        showBadge: reminder.emitAt.difference(DateTime.now()).inDays <= 0,
+        alignment: AlignmentDirectional.topStart,
+        isLabelVisible:
+            reminder.emitAt.difference(DateTime.now()).inDays <= 0,
         child: Row(
           children: [
             if (icon != null) icon,

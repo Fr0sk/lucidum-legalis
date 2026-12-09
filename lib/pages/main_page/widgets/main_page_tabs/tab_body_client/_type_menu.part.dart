@@ -5,10 +5,10 @@ class _TypeMenu extends StatelessWidget {
   final void Function(ClientType newState)? onChanged;
 
   const _TypeMenu({
-    Key? key,
+    super.key,
     required this.type,
     this.onChanged,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +26,7 @@ class _TypeMenu extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(0, 0, 0, 15),
               child:
-                  Text('Type'.tr(), style: Theme.of(context).textTheme.caption),
+                  Text('Type'.tr(), style: Theme.of(context).textTheme.bodySmall),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(0, 20, 0, 0),

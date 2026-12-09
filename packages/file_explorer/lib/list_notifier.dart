@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ListNotifier<T> extends ValueNotifier<List<T>> {
-  ListNotifier(List<T> value) : super(value);
+  ListNotifier(super.value);
 
   T operator [](int index) => value[index];
   int get length => value.length;

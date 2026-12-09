@@ -7,7 +7,7 @@ part 'client_dao.g.dart';
 
 @DriftAccessor(tables: [Clients, Contacts])
 class ClientDao extends DatabaseAccessor<UserDatabase> with _$ClientDaoMixin {
-  ClientDao(UserDatabase db) : super(db);
+  ClientDao(super.db);
 
   // Creates
   Future<int> insertClient(Insertable<Client> client) =>

@@ -4,8 +4,7 @@ class CustomGrid extends StatelessWidget {
   final List<Widget> children;
   final int columns;
 
-  const CustomGrid({Key? key, required this.columns, required this.children})
-      : super(key: key);
+  const CustomGrid({super.key, required this.columns, required this.children});
 
   @override
   Widget build(BuildContext context) {

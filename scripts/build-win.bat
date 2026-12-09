@@ -8,25 +8,26 @@ if /I "%VERSIONBUMP%" NEQ "Y" GOTO END
 :: START BUILD SCRIPT
 cd ..
 
+:: Build Flutter app for Windows
+call flutter pub get
+call flutter build windows
+
 :: Create updater.exe and move it to the build directory
 cd updater
 call dart pub get
 call dart compile exe bin\updater.dart
 cd ..
-move /y updater\bin\updater.exe build\windows\runner\Release\updater.exe
+move /y updater\bin\updater.exe build\windows\x64\runner\Release\updater.exe
 
-:: Build Flutter app for Windows
-call flutter packages pub get
-call flutter build windows
-
-:: Copy the sqlite3.dll to the build directory
-copy /y sqlite3.dll build\windows\runner\Release\sqlite3.dll
+:: Copy the native assets (SQLite and nativeapi) next to the executable
+copy /y build\native_assets\windows\sqlite3.dll build\windows\x64\runner\Release\sqlite3.dll
+copy /y build\native_assets\windows\cnativeapi.dll build\windows\x64\runner\Release\cnativeapi.dll
 
 :: Creates the build\out dir
-mkdir build\out
+if not exist build\out mkdir build\out
 
 :: Create zip file and move it to out directory
-powershell Compress-Archive -Force build\windows\runner\Release\* build\out\lucidum_legalis_win64.zip
+powershell Compress-Archive -Force build\windows\x64\runner\Release\* build\out\lucidum_legalis_win64.zip
 
 :: Writes to console the out path for easier navigation
 echo:

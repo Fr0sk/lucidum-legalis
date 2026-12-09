@@ -1,4 +1,3 @@
-import 'package:badges/badges.dart';
 import 'package:flutter/material.dart';
 import 'package:lucidum_legalis/data/tab_state.dart';
 import 'package:lucidum_legalis/database/user_database.dart';
@@ -18,7 +17,7 @@ class MainPage extends StatelessWidget {
   final _tabBodies = <TabState, Widget>{};
   final _showSettings = ValueNotifier<bool>(false);
 
-  MainPage({Key? key}) : super(key: key) {
+  MainPage({super.key}){
     api.tabs.addListener(() {
       // If a new tab was open
       if (api.tabs.length > _tabBodies.length) {
@@ -69,11 +68,14 @@ class MainPage extends StatelessWidget {
             //Text('Welcome {}'.tr(args: [''])),
             const Spacer(),
             ActionChip(
-                backgroundColor: Theme.of(context).backgroundColor,
+                backgroundColor: Colors.white.withValues(alpha: 0.2),
                 elevation: 2,
                 label: Row(
                   children: const [
-                    AppIcons.search,
+                    IconTheme(
+                      data: IconThemeData(color: Colors.black54),
+                      child: AppIcons.search,
+                    ),
                     Card(
                       child: Padding(
                         padding:
@@ -100,7 +102,7 @@ class MainPage extends StatelessWidget {
             icon: ValueListenableBuilder<bool>(
               valueListenable: updaterService.hasUpdates,
               builder: (_, hasUpdates, child) => Badge(
-                showBadge: hasUpdates,
+                isLabelVisible: hasUpdates,
                 child: child,
               ),
               child: AppIcons.settings,

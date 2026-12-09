@@ -13,7 +13,7 @@ class _ClientInformationTab extends StatelessWidget {
   final _contactsControllers = <DynamicTextFieldController<ContactType>>[];
   final _nameTextFieldFocusNode = FocusNode();
 
-  _ClientInformationTab({Key? key, required this.tabState}) : super(key: key);
+  _ClientInformationTab({super.key, required this.tabState});
 
   Future<void> _onSave() async {
     final client = tabState.dataNotifier.value;
@@ -22,14 +22,14 @@ class _ClientInformationTab extends StatelessWidget {
       await api.saveClient(
         client.copyWith(
           name: _nameController.text,
-          idNumber: _idNumberController.text,
-          taxNumber: _taxNumberController.text.isEmpty
+          idNumber: drift.Value(_idNumberController.text),
+          taxNumber: drift.Value(_taxNumberController.text.isEmpty
               ? null
-              : int.parse(_taxNumberController.text),
-          civilStatus: _civilStatusController.text,
-          street: _streetController.text,
-          zipCode: _zipCodeController.text,
-          city: _cityController.text,
+              : int.parse(_taxNumberController.text)),
+          civilStatus: drift.Value(_civilStatusController.text),
+          street: drift.Value(_streetController.text),
+          zipCode: drift.Value(_zipCodeController.text),
+          city: drift.Value(_cityController.text),
         ),
       );
 
@@ -159,7 +159,7 @@ class _ClientInformationTab extends StatelessWidget {
                           ),
                           style: Theme.of(context)
                               .textTheme
-                              .caption
+                              .bodySmall
                               ?.copyWith(fontStyle: FontStyle.italic),
                         ),
                       ),

@@ -12,13 +12,13 @@ class OmniboxListTileLawsuit extends OmniboxListTileBase {
   final List<StringMatch> processNumberMatches;
 
   OmniboxListTileLawsuit({
-    Key? key,
+    super.key,
     required this.lawsuit,
-    void Function()? onPressed,
+    super.onPressed,
     this.nameMatches = const [],
     this.idMatches = const [],
     this.processNumberMatches = const [],
-  }) : super(key: key, onPressed: onPressed);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,7 @@ class OmniboxListTileLawsuit extends OmniboxListTileBase {
         title: MatchedText(text: lawsuit.name, matches: nameMatches),
         subtitle: child,
         onTap: onPressed,
-        tileColor: isSelected ? Theme.of(context).selectedRowColor : null,
+        tileColor: isSelected ? Colors.blue[100] : null,
       ),
       child: Row(
         children: [

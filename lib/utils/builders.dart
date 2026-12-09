@@ -11,7 +11,7 @@ class SnackbarBuilder {
           Icon(Icons.info_outline,
               color: Theme.of(context).colorScheme.secondary),
           const SizedBox(width: 8),
-          Text(text, style: Theme.of(context).textTheme.bodyText2),
+          Text(text, style: Theme.of(context).textTheme.bodyMedium),
         ],
       ),
       action: SnackBarAction(

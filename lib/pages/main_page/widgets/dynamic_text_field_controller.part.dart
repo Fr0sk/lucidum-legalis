@@ -4,6 +4,5 @@ class DynamicTextFieldController<T> extends TextEditingController {
   final int id;
   final T? custom;
 
-  DynamicTextFieldController({required this.id, String? text, this.custom})
-      : super(text: text);
+  DynamicTextFieldController({required this.id, super.text, this.custom});
 }

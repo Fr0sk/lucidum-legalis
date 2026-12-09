@@ -1,7 +1,7 @@
 part of 'settings_container.dart';
 
 class _ListTileUpdates extends StatelessWidget {
-  const _ListTileUpdates({Key? key}) : super(key: key);
+  const _ListTileUpdates({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -49,8 +49,9 @@ class _ListTileUpdates extends StatelessWidget {
                 child: ValueListenableBuilder<bool>(
                   valueListenable: updaterService.hasUpdates,
                   builder: (_, hasUpdates, child) => Badge(
-                    position: const BadgePosition(top: -5, end: 0),
-                    showBadge: hasUpdates,
+                    alignment: AlignmentDirectional.topEnd,
+                    offset: const Offset(0, -5),
+                    isLabelVisible: hasUpdates,
                     child: child,
                   ),
                   child: SizedBox(

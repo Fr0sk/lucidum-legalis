@@ -1,7 +1,7 @@
 part of 'settings_container.dart';
 
 class _ListTileLanguage extends StatelessWidget {
-  const _ListTileLanguage({Key? key}) : super(key: key);
+  const _ListTileLanguage({super.key});
 
   @override
   Widget build(BuildContext context) {

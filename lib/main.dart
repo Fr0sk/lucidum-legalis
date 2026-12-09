@@ -15,7 +15,6 @@ import 'package:lucidum_legalis/utils/api.dart';
 import 'package:flutter/material.dart';
 import 'package:lucidum_legalis/utils/constants.dart';
 import 'package:url_launcher/url_launcher_string.dart';
-import 'package:window_manager/window_manager.dart';
 
 late final UserDatabase userDatabase;
 late final Api api;
@@ -32,10 +31,8 @@ Future<void> main(List<String> args) async {
   // Initializes application
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
-  await windowManager.ensureInitialized();
   await AppDirectories.ensureInitialized();
   await UserDatabase.backup(databaseDir: AppDirectories.appDocDir);
-  UserDatabase.setupSqlitePlatformOverrides();
 
   userDatabase = UserDatabase(databaseDir: AppDirectories.appDocDir);
   appSettings = AppSettings();
@@ -46,9 +43,7 @@ Future<void> main(List<String> args) async {
   updaterService = UpdaterService();
 
   // Sets window settings
-  windowManager.waitUntilReadyToShow().then((_) async {
-    await WindowService().ensureInitialized();
-  });
+  WindowService().ensureInitialized();
 
   // Run the application
   runApp(
@@ -76,7 +71,7 @@ Future<void> restart() async {
 }
 
 class SplashScreen extends StatelessWidget {
-  const SplashScreen({Key? key}) : super(key: key);
+  const SplashScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -88,26 +83,29 @@ class SplashScreen extends StatelessWidget {
 
 class MyApp extends StatelessWidget {
   final bool showReleaseNotes;
-  const MyApp({Key? key, this.showReleaseNotes = false}) : super(key: key);
+  const MyApp({super.key, this.showReleaseNotes = false});
 
   @override
   Widget build(BuildContext context) {
-    return RawKeyboardListener(
+    return KeyboardListener(
       autofocus: true,
       focusNode: FocusNode(),
-      onKey: (e) {
-        if (e.isKeyPressed(LogicalKeyboardKey.keyF) && e.isControlPressed) {
+      onKeyEvent: (event) {
+        if (event is KeyDownEvent &&
+            event.logicalKey == LogicalKeyboardKey.keyF &&
+            HardwareKeyboard.instance.isControlPressed) {
           api.showOmnibox();
-        } else if (e.isKeyPressed(LogicalKeyboardKey.escape)) {
+        } else if (event is KeyDownEvent &&
+            event.logicalKey == LogicalKeyboardKey.escape) {
           api.closeOmnibox();
         }
       },
       child: MaterialApp(
         title: App.title,
         theme: ThemeData(
+          useMaterial3: false,
           primarySwatch: Colors.blue,
           shadowColor: Colors.grey,
-          selectedRowColor: Colors.blue[100],
         ),
         localizationsDelegates: context.localizationDelegates,
         supportedLocales: context.supportedLocales,

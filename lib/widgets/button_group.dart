@@ -8,13 +8,13 @@ class ButtonGroup extends StatefulWidget {
   final Function(int index, bool enabled)? onPressed;
 
   const ButtonGroup({
-    Key? key,
+    super.key,
     this.radioMode = false,
     this.children = const [],
     this.initialSelected = -1,
     this.height,
     this.onPressed,
-  }) : super(key: key);
+  });
 
   @override
   State<ButtonGroup> createState() => _ButtonGroupState();
@@ -67,8 +67,7 @@ class ButtonGroupItem extends StatelessWidget {
   final Widget? icon;
   final Widget? label;
 
-  const ButtonGroupItem({Key? key, this.width, this.icon, this.label})
-      : super(key: key);
+  const ButtonGroupItem({super.key, this.width, this.icon, this.label});
 
   @override
   Widget build(BuildContext context) {

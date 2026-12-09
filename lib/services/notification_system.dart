@@ -1,52 +1,9 @@
-import 'package:desktoasts/desktoasts.dart';
-import 'package:lucidum_legalis/utils/constants.dart';
-//import 'dart:io' show Platform;
-
-class AppNotifications {
-  final service = ToastService(
-      appName: App.title, companyName: App.companyName, productName: App.title);
-
-  AppNotifications() {
-    service.stream.listen((event) {
-      if (event is ToastDismissed) {
-        // Toast dismissed
-      } else if (event is ToastActivated) {
-        // Clicks on toast
-        //TODO: Interact with toast
-      } else if (event is ToastInteracted) {
-        // On toast action pressed
-      }
-    });
-  }
-
-  /*Future<List<AppNotification>> getAll() =>
-      api.database.notificationDao.getAll();
-
-  Future<List<AppNotification>> getUnread() =>
-      api.database.notificationDao.getNotEmitted();
-
-  Stream<List<AppNotification>> watchUnread() =>
-      api.database.notificationDao.watchNotEmitted();
-
-  Future<void> createNew(
-      {required String title, required String content}) async {
-    api.database.notificationDao
-        .insertNotification(AppNotificationsCompanion.insert(
-      title: Value(title),
-      content: Value(content),
-      createdAt: DateTime.now(),
-    ));
-
-    if (Platform.isWindows) {
-      service.show(Toast(
-        type: ToastType.text02,
-        title: title,
-        subtitle: content,
-        //actions: ['View'],
-      ));
-    }
-  }
-
-  Future<bool> markAsRead(AppNotification notification) =>
-      api.database.notificationDao.markEmitted(notification);*/
-}
+/// Handles desktop notifications for the application.
+///
+/// The previous implementation depended on `desktoasts`, which has been
+/// discontinued and is not compatible with current Flutter releases. The
+/// notification code that used it was already disabled, so this service is
+/// kept as a no-op to preserve the application's public API. It can be
+/// reimplemented with a maintained package such as `win_toast` when desktop
+/// notifications are needed again.
+class AppNotifications {}

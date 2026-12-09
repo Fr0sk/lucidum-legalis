@@ -9,14 +9,13 @@ class PasswordFormField extends StatefulWidget {
   final bool autofocus;
 
   const PasswordFormField(
-      {Key? key,
+      {super.key,
       this.controller,
       this.focusNode,
       this.decoration = const InputDecoration(),
       this.validator,
       this.onFieldSubmitted,
-      this.autofocus = false})
-      : super(key: key);
+      this.autofocus = false});
 
   @override
   State<PasswordFormField> createState() => _PasswordFormFieldState();

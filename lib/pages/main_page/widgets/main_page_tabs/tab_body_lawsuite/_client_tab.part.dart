@@ -4,8 +4,7 @@ class _ClientTab extends StatelessWidget {
   final int lawsuiteId;
   final List<Client> clients;
 
-  const _ClientTab({Key? key, required this.lawsuiteId, required this.clients})
-      : super(key: key);
+  const _ClientTab({super.key, required this.lawsuiteId, required this.clients});
 
   @override
   Widget build(BuildContext context) {

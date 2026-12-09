@@ -15,7 +15,7 @@ class FlexibleTextField extends StatelessWidget {
   final int flex;
 
   const FlexibleTextField({
-    Key? key,
+    super.key,
     this.controller,
     this.labelText = '',
     this.readOnly = false,
@@ -27,7 +27,7 @@ class FlexibleTextField extends StatelessWidget {
     this.minLines,
     this.maxLines,
     this.flex = 1,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -13,7 +13,7 @@ class _LawsuiteInformationTab extends StatelessWidget {
   final _againstControllers = <_AgainstController>[];
   final _nameTextFieldFocusNode = FocusNode();
 
-  _LawsuiteInformationTab({Key? key, required this.tabState}) : super(key: key);
+  _LawsuiteInformationTab({super.key, required this.tabState});
 
   Future<void> _onSave() async {
     final lawsuite = tabState.dataNotifier.value;
@@ -21,12 +21,12 @@ class _LawsuiteInformationTab extends StatelessWidget {
     if (lawsuite != null) {
       await api.saveLawsuite(lawsuite.copyWith(
         name: _nameController.text,
-        processNumber: _processNumberController.text,
-        district: _districtController.text,
-        court: _courtController.text,
-        judgement: _judgementController.text,
-        form: _formController.text,
-        legalSupportNumber: _legalSupportController.text,
+        processNumber: drift.Value(_processNumberController.text),
+        district: drift.Value(_districtController.text),
+        court: drift.Value(_courtController.text),
+        judgement: drift.Value(_judgementController.text),
+        form: drift.Value(_formController.text),
+        legalSupportNumber: drift.Value(_legalSupportController.text),
       ));
 
       for (var controller in _againstControllers) {
@@ -204,7 +204,7 @@ class _LawsuiteInformationTab extends StatelessWidget {
                           ),
                           style: Theme.of(context)
                               .textTheme
-                              .caption
+                              .bodySmall
                               ?.copyWith(fontStyle: FontStyle.italic),
                         ),
                       ),

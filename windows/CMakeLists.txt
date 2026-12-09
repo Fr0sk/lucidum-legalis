@@ -80,6 +80,14 @@ if(PLUGIN_BUNDLED_LIBRARIES)
     COMPONENT Runtime)
 endif()
 
+# Native assets (SQLite, nativeapi, ...) are built into
+# build/native_assets/windows by the Flutter tool. Copy them next to the
+# executable so the Dart FFI loader can find them at runtime.
+install(DIRECTORY "${PROJECT_BUILD_DIR}/native_assets/windows/"
+  DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
+  COMPONENT Runtime
+  FILES_MATCHING PATTERN "*.dll")
+
 # Fully re-copy the assets directory on each build to avoid having stale files
 # from a previous install.
 set(FLUTTER_ASSET_DIR_NAME "flutter_assets")

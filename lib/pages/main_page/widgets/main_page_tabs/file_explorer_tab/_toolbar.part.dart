@@ -10,7 +10,7 @@ class _Toolbar extends StatelessWidget {
   final void Function()? onDelete;
 
   const _Toolbar({
-    Key? key,
+    super.key,
     required this.controller,
     this.onCreateFolder,
     this.onCopy,
@@ -18,7 +18,7 @@ class _Toolbar extends StatelessWidget {
     this.onPaste,
     this.onDelete,
     this.onFileUpload,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

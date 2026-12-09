@@ -5,10 +5,10 @@ class _StateMenu extends StatelessWidget {
   final void Function(LawsuiteState newState)? onChanged;
 
   const _StateMenu({
-    Key? key,
+    super.key,
     required this.state,
     this.onChanged,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +28,7 @@ class _StateMenu extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(0, 0, 0, 15),
               child: Text('State'.tr(),
-                  style: Theme.of(context).textTheme.caption),
+                  style: Theme.of(context).textTheme.bodySmall),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(0, 20, 0, 0),

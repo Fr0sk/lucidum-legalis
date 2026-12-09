@@ -6,18 +6,18 @@ class _ContactsCard extends StatelessWidget {
   final List<DynamicTextFieldController<ContactType>> contactsControllers;
 
   const _ContactsCard({
-    Key? key,
+    super.key,
     required this.clientId,
     required this.editMode,
     required this.contactsControllers,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
     return TitledCard(
       title: Row(
         children: [
-          Text('Contacts'.tr(), style: Theme.of(context).textTheme.headline6),
+          Text('Contacts'.tr(), style: Theme.of(context).textTheme.titleLarge),
           const Spacer(),
           if (editMode)
             PopupMenuButton<ContactType>(
@@ -108,7 +108,7 @@ class _ContactsCard extends StatelessWidget {
                 'No contacts'.tr(),
                 style: Theme.of(context)
                     .textTheme
-                    .caption
+                    .bodySmall
                     ?.copyWith(fontStyle: FontStyle.italic),
               ),
             );

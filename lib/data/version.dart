@@ -17,7 +17,7 @@ class Version {
     );
   }
 
-  operator >(Version other) =>
+  bool operator >(Version other) =>
       major > other.major ||
       (major == other.major && minor > other.minor) ||
       (major == other.major &&

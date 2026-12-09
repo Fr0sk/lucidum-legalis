@@ -8,7 +8,7 @@ part 'settings_dao.g.dart';
 @DriftAccessor(tables: [Settings])
 class SettingsDao extends DatabaseAccessor<UserDatabase>
     with _$SettingsDaoMixin {
-  SettingsDao(UserDatabase db) : super(db);
+  SettingsDao(super.db);
 
   // Creates
   Future<int> insertSetting(Insertable<Setting> setting) =>

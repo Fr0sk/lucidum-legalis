@@ -2,7 +2,7 @@ part of 'notifications_container.dart';
 
 class _ReminderEditView extends StatelessWidget {
   final Alert reminder;
-  const _ReminderEditView({Key? key, required this.reminder}) : super(key: key);
+  const _ReminderEditView({super.key, required this.reminder});
 
   @override
   Widget build(BuildContext context) {
@@ -134,15 +134,16 @@ class _ReminderEditView extends StatelessWidget {
                       await userDatabase.alertDao.updateAlert(
                         reminder
                             .copyWith(
-                              title: titleController.text,
-                              content: descriptionController.text,
+                              title: drift.Value(titleController.text),
+                              content: drift.Value(descriptionController.text),
                               emitAt: emitDate.value,
                             )
                             .toCompanion(true),
                       );
                       api.closeReminder();
                     },
-                    style: ElevatedButton.styleFrom(primary: Colors.green),
+                    style:
+                        ElevatedButton.styleFrom(backgroundColor: Colors.green),
                     child: Text(
                       'Save'.tr(),
                     ),
@@ -152,7 +153,7 @@ class _ReminderEditView extends StatelessWidget {
                       api.closeReminder();
                       await userDatabase.alertDao.deleteAlert(reminder);
                     },
-                    style: ElevatedButton.styleFrom(primary: Colors.red),
+                    style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
                     child: Row(
                       children: [
                         Text(

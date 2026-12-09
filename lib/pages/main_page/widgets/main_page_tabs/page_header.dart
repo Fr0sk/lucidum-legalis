@@ -4,8 +4,7 @@ class PageHeader extends StatelessWidget {
   final Widget icon;
   final Widget label;
 
-  const PageHeader({Key? key, required this.label, required this.icon})
-      : super(key: key);
+  const PageHeader({super.key, required this.label, required this.icon});
 
   @override
   Widget build(BuildContext context) {

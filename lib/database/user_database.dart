@@ -1,4 +1,3 @@
-import 'dart:ffi';
 import 'dart:io';
 
 import 'package:drift/drift.dart';
@@ -17,7 +16,6 @@ import 'package:lucidum_legalis/database/tables/lawsuite_notes.dart';
 import 'package:lucidum_legalis/database/tables/lawsuites.dart';
 import 'package:lucidum_legalis/database/tables/settings.dart';
 import 'package:lucidum_legalis/database/tables/alerts.dart';
-import 'package:sqlite3/open.dart';
 import 'package:path/path.dart' as p;
 
 part 'user_database.g.dart';
@@ -40,14 +38,6 @@ part 'user_database.g.dart';
   SettingsDao
 ])
 class UserDatabase extends _$UserDatabase {
-  static void setupSqlitePlatformOverrides() {
-    //final script = File(Platform.script.toFilePath());
-    open.overrideFor(
-        OperatingSystem.linux, () => DynamicLibrary.open('libsqlite.so'));
-    open.overrideFor(
-        OperatingSystem.windows, () => DynamicLibrary.open('sqlite3.dll'));
-  }
-
   static Future<void> backup({required Directory databaseDir}) async {
     final dbFile = File(p.join(databaseDir.path, 'app.db'));
     if (!await dbFile.exists()) {

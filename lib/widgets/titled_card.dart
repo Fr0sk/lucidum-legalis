@@ -5,8 +5,7 @@ class TitledCard extends StatelessWidget {
   final Widget? title;
   final Widget? child;
 
-  const TitledCard({Key? key, this.titleText = '', this.title, this.child})
-      : super(key: key);
+  const TitledCard({super.key, this.titleText = '', this.title, this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +16,7 @@ class TitledCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             title ??
-                Text(titleText, style: Theme.of(context).textTheme.headline6),
+                Text(titleText, style: Theme.of(context).textTheme.titleLarge),
             if (child != null) child!
           ],
         ),

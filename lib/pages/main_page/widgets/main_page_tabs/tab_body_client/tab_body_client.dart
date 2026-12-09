@@ -35,9 +35,8 @@ part '_contacts_card.part.dart';
 class TabBodyClient extends TabBodyBase<Client> {
   final _ClientInformationTab _clientInformationTab;
 
-  TabBodyClient({required TabState<Client> state, Key? key})
-      : _clientInformationTab = _ClientInformationTab(tabState: state),
-        super(key: key, state: state);
+  TabBodyClient({required super.state, super.key})
+      : _clientInformationTab = _ClientInformationTab(tabState: state);
 
   @override
   Widget build(BuildContext context) {

@@ -4,14 +4,15 @@ version: 1.0.0
 # homepage: https://www.example.com
 
 environment:
-  sdk: '>=2.16.0-80.1.beta <3.0.0'
+  sdk: '>=3.0.0 <4.0.0'
 
 
 # dependencies:
 #   path: ^1.8.0
 
 dev_dependencies:
-  lints: ^1.0.0
+  lints: ^6.0.0
 dependencies: 
-  archive: ^3.1.8
+  archive: ^4.7.1
+  path: ^1.9.1
   progress_bar: ^1.0.0

@@ -9,11 +9,10 @@ class SidebarTab extends StatelessWidget {
   final void Function(int id)? onLawsuitePressed;
 
   const SidebarTab(
-      {Key? key,
+      {super.key,
       required this.dataStream,
       this.onClientPressed,
-      this.onLawsuitePressed})
-      : super(key: key);
+      this.onLawsuitePressed});
 
   @override
   Widget build(BuildContext context) {

@@ -10,12 +10,11 @@ class TabPanel extends StatelessWidget {
 
   //TODO: Drag&Drop tabs: https://www.youtube.com/watch?v=WhVXkCFPmK4
   TabPanel({
-    Key? key,
+    super.key,
     required List<Widget> tabs,
     this.selected = -1,
     GlobalKey? scrollbarKey,
-  })  : _scrollbarKey = scrollbarKey ?? GlobalKey(),
-        super(key: key) {
+  })  : _scrollbarKey = scrollbarKey ?? GlobalKey() {
     _tabs.addAll(
       tabs.map(
         (t) {

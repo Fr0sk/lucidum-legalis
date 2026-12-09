@@ -1,7 +1,7 @@
 part of 'settings_container.dart';
 
 class _ListTileApplication extends StatelessWidget {
-  const _ListTileApplication({Key? key}) : super(key: key);
+  const _ListTileApplication({super.key});
 
   @override
   Widget build(BuildContext context) {

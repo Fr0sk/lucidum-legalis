@@ -8,8 +8,7 @@ class SidebarLawsuiteListTile extends StatelessWidget {
   final Lawsuite lawsuite;
   final void Function()? onTap;
 
-  const SidebarLawsuiteListTile({Key? key, required this.lawsuite, this.onTap})
-      : super(key: key);
+  const SidebarLawsuiteListTile({super.key, required this.lawsuite, this.onTap});
 
   @override
   Widget build(BuildContext context) {

@@ -10,13 +10,12 @@ class AddMenu extends StatelessWidget {
   final void Function()? onAddLawsuite;
 
   const AddMenu(
-      {Key? key,
+      {super.key,
       required this.duration,
       required this.vsync,
       required this.opened,
       this.onAddClient,
-      this.onAddLawsuite})
-      : super(key: key);
+      this.onAddLawsuite});
 
   @override
   Widget build(BuildContext context) {

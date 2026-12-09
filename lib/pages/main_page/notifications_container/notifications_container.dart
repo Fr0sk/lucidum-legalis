@@ -1,4 +1,4 @@
-import 'package:badges/badges.dart';
+import 'package:drift/drift.dart' as drift;
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:lucidum_legalis/database/tables/alerts.dart';
@@ -15,8 +15,7 @@ part '_reminder_list_tile.part.dart';
 class NotificationsContainer extends StatelessWidget {
   final double width;
 
-  const NotificationsContainer({Key? key, required this.width})
-      : super(key: key);
+  const NotificationsContainer({super.key, required this.width});
 
   @override
   Widget build(BuildContext context) {

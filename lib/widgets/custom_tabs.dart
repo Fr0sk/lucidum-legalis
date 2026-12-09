@@ -8,13 +8,12 @@ class CustomTabs extends StatefulWidget {
   final void Function(int index)? onTabChanged;
 
   const CustomTabs(
-      {Key? key,
+      {super.key,
       required this.headers,
       required this.bodies,
       this.startIndex,
       this.onTabChanged,
-      this.headerHeight})
-      : super(key: key);
+      this.headerHeight});
 
   @override
   State<CustomTabs> createState() => _CustomTabsState();
@@ -40,7 +39,7 @@ class _CustomTabsState extends State<CustomTabs> {
           child: TextButton(
               onPressed: () => setState(() => _selectedIndex = i),
               style: TextButton.styleFrom(
-                  primary: _selectedIndex == i
+                  foregroundColor: _selectedIndex == i
                       ? Theme.of(context).primaryColor
                       : Theme.of(context).hintColor),
               child: widget.headers[i]),

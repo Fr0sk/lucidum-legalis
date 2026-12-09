@@ -18,7 +18,7 @@ class FileExplorer extends StatelessWidget {
   final void Function(FileSystemEntity)? onDelete;
 
   const FileExplorer({
-    Key? key,
+    super.key,
     required this.controller,
     this.showLoadingIndicator = false,
     this.alignment = MainAxisAlignment.start,
@@ -31,7 +31,7 @@ class FileExplorer extends StatelessWidget {
     this.emptyFolderWidget,
     this.onRename,
     this.onDelete,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -130,7 +130,7 @@ class _FileExplorerEntry extends StatelessWidget {
   final bool checked;
 
   const _FileExplorerEntry({
-    Key? key,
+    super.key,
     required this.label,
     this.onPressed,
     this.icon,
@@ -141,7 +141,7 @@ class _FileExplorerEntry extends StatelessWidget {
     this.onDelete,
     this.onChecked,
     this.checked = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

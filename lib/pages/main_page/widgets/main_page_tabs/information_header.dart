@@ -14,7 +14,7 @@ class InformationHeader extends StatelessWidget {
   final void Function()? onDelete;
 
   const InformationHeader({
-    Key? key,
+    super.key,
     //required this.nameController,
     required this.editMode,
     required this.icon,
@@ -24,7 +24,7 @@ class InformationHeader extends StatelessWidget {
     this.onDelete,
     this.title,
     this.onRight,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +33,7 @@ class InformationHeader extends StatelessWidget {
         children: [
           if (title != null)
             Text(title!,
-                style: Theme.of(context).textTheme.headline6?.copyWith(
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
                     color: Colors.grey, fontStyle: FontStyle.italic)),
           const Spacer(),
           if (onRight != null) onRight!,

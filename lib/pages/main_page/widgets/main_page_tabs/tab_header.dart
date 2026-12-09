@@ -10,8 +10,7 @@ class TabHeader extends StatelessWidget {
   final TabState<dynamic> tabState;
   final bool isActive;
 
-  const TabHeader({Key? key, required this.tabState, this.isActive = false})
-      : super(key: key);
+  const TabHeader({super.key, required this.tabState, this.isActive = false});
 
   @override
   Widget build(BuildContext context) {
@@ -68,14 +67,14 @@ class _TabHeaderButton extends StatelessWidget {
   final Function()? onClosed;
 
   const _TabHeaderButton({
-    Key? key,
+    super.key,
     required this.text,
     required this.icon,
     this.onPressed,
     this.isActive = false,
     this.editMode = false,
     this.onClosed,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

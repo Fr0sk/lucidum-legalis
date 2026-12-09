@@ -112,20 +112,21 @@ class OmniboxController {
     _highlightSelectedWidget();
   }
 
-  void onKeyPressed(RawKeyEvent e) {
+  void onKeyPressed(KeyEvent e) {
     if (searchResults.isEmpty) {
       return;
     }
 
-    if (e.isKeyPressed(LogicalKeyboardKey.enter)) {
+    if (e is KeyDownEvent && e.logicalKey == LogicalKeyboardKey.enter) {
       _openSelected();
       return;
     }
 
     var delta = 0;
-    if (e.isKeyPressed(LogicalKeyboardKey.arrowDown)) {
+    if (e is KeyDownEvent && e.logicalKey == LogicalKeyboardKey.arrowDown) {
       delta = 1;
-    } else if (e.isKeyPressed(LogicalKeyboardKey.arrowUp)) {
+    } else if (e is KeyDownEvent &&
+        e.logicalKey == LogicalKeyboardKey.arrowUp) {
       delta = -1;
     }
 

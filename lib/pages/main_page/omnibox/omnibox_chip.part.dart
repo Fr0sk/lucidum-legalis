@@ -8,13 +8,13 @@ class _OmniboxChip extends StatelessWidget {
   final void Function() onPressed;
 
   const _OmniboxChip({
-    Key? key,
+    super.key,
     required this.valueListenable,
     required this.avatar,
     required this.label,
     required this.onPressed,
     required this.canToggleListenable,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

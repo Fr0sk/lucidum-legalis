@@ -21,14 +21,13 @@ class FileExplorerTab extends StatelessWidget {
   final String? basePathMask;
   final FileExplorerController _controller;
 
-  FileExplorerTab({Key? key, required this.path, this.basePathMask})
+  FileExplorerTab({super.key, required this.path, this.basePathMask})
       : _controller = FileExplorerController(
             startPath: path,
             watch: true,
             fileSelected: (file) async {
               launchUrlString(file.path);
-            }),
-        super(key: key);
+            });
 
   Future<void> onEntityRename(
       BuildContext context, FileSystemEntity entity) async {
@@ -51,6 +50,9 @@ class FileExplorerTab extends StatelessWidget {
     bool confirm = false;
 
     if (await File(entity.path).exists()) {
+      if (!context.mounted) {
+        return;
+      }
       confirm = await YesNoDialog.show(
         context: context,
         title: 'Delete {}?'.tr(args: [p.basename(entity.path)]),
@@ -58,6 +60,9 @@ class FileExplorerTab extends StatelessWidget {
             'Are you sure you want to permanently delete this file?'.tr(),
       );
     } else if (await Directory(entity.path).exists()) {
+      if (!context.mounted) {
+        return;
+      }
       confirm = await YesNoDialog.show(
         context: context,
         title: 'Delete {}?'.tr(args: [p.basename(entity.path)]),
@@ -82,6 +87,9 @@ class FileExplorerTab extends StatelessWidget {
     }
 
     await dir.create(recursive: true);
+    if (!context.mounted) {
+      return;
+    }
     await onEntityRename(context, dir);
   }
 
@@ -122,17 +130,21 @@ class FileExplorerTab extends StatelessWidget {
   }
 
   Future<void> onFileUpload(BuildContext context) async {
-    final result = await FilePicker.platform.pickFiles(allowMultiple: true);
-    if (result != null) {
+    final result = await FilePicker.pickFiles();
+    if (result.isNotEmpty) {
       final paths = <String>[];
 
-      for (var path in result.paths) {
+      for (final file in result) {
+        final path = file.path;
         if (path != null) {
           paths.add(path);
         }
       }
 
       if (paths.isNotEmpty) {
+        if (!context.mounted) {
+          return;
+        }
         await Copy.list(paths, _controller.directory, context);
       }
     }

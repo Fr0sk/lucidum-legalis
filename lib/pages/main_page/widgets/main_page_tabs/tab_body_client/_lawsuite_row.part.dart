@@ -10,7 +10,7 @@ class _LawsuitesRow extends StatelessWidget {
   final void Function()? onDeletePressed;
 
   const _LawsuitesRow({
-    Key? key,
+    super.key,
     required this.id,
     required this.name,
     required this.processNumber,
@@ -18,13 +18,13 @@ class _LawsuitesRow extends StatelessWidget {
     this.icon,
     this.onPressed,
     this.onDeletePressed,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
     return TextButton(
       style: TextButton.styleFrom(
-          primary: Theme.of(context).textTheme.bodyText1?.color),
+          foregroundColor: Theme.of(context).textTheme.bodyLarge?.color),
       onPressed: onPressed,
       child: SizedBox(
         height: 40,

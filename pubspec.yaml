@@ -18,43 +18,40 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: ">=2.12.0 <3.0.0"
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  drift: ^1.1.0                             # Database
-  path_provider: ^2.0.7                     # Default system directories
-  google_fonts: ^3.0.1                      # Fonts
-  auto_size_text_pk: ^3.0.0                 # Text field with resize
-  easy_localization: ^3.0.0                 # Flutter Localization
-  easy_localization_loader: ^1.0.0          # Easy localization CSV support
-  shared_preferences: ^2.0.7                # App preferences
-  material_design_icons_flutter: ^5.0.6295  # Material icons for application
-  animate_icons: ^2.0.0                     # Animate icons for open/close sidebar menu
-  awesome_dialog: ^2.1.1                    # Animated dialogs
-  url_launcher: ^6.0.17                     # Open file in default applications
-  desktop_drop: ^0.3.0                      # Dropping files into the application
-  badges: ^2.0.2                            # Display notification and settings icons with badge
-  desktoasts: ^0.0.2                        # Notifications for Windows desktop
-  file_picker: ^4.3.0                       # File picker
-  http: ^0.13.4                             # HTTP Requests
-  archive: ^3.1.8                           # Extract update.zip 
-  window_manager: ^0.2.3                    # Handles Window settings and listeners 
+  drift: ^2.35.4                            # Database
+  path_provider: ^2.1.6                     # Default system directories
+  google_fonts: ^9.0.0                      # Fonts
+  easy_localization: ^3.0.8                 # Flutter Localization
+  easy_localization_loader: ^2.0.2          # Easy localization CSV support
+  shared_preferences: ^2.5.6                # App preferences
+  flutter_mdi_icons: ^0.1.5                 # Material Design icons for application
+  awesome_dialog: ^3.3.0                    # Animated dialogs
+  url_launcher: ^6.3.3                      # Open file in default applications
+  desktop_drop: ^0.8.0                      # Dropping files into the application
+  file_picker: ^13.6.0                      # File picker
+  http: ^1.6.0                              # HTTP Requests
+  archive: ^4.7.1                           # Extract update.zip
+  window_manager: ^0.7.2                    # Handles Window settings and listeners
   file_explorer:
     path: 'packages/file_explorer'
-  path: ^1.8.1
-  sqlite3: ^1.7.1
-  flutter_markdown: ^0.6.9
+  path: ^1.9.1
+  sqlite3: ^3.9.3
+  flutter_markdown_plus: ^1.0.12
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  build_runner: ^2.1.1              # Code generation
-  drift_dev: ^1.1.0                 # Database code generation
-  flutter_lints: ^2.0.1
+  build_runner: ^2.15.1             # Code generation
+  drift_dev: ^2.35.3                # Database code generation
+  flutter_lints: ^6.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

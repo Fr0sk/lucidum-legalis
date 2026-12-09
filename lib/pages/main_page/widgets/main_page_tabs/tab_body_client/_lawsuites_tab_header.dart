@@ -17,7 +17,7 @@ class _LawsuitesTabHeader extends StatelessWidget {
   final void Function()? onClosedPressed;
 
   const _LawsuitesTabHeader(
-      {Key? key,
+      {super.key,
       required this.opened,
       required this.attention,
       required this.waiting,
@@ -31,8 +31,7 @@ class _LawsuitesTabHeader extends StatelessWidget {
       this.openedEnabled = true,
       this.attentionEnabled = true,
       this.waitingEnabled = true,
-      this.closedEnabled = true})
-      : super(key: key);
+      this.closedEnabled = true});
 
   @override
   Widget build(BuildContext context) {

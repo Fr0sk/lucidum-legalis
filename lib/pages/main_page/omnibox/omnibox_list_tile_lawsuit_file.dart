@@ -16,15 +16,15 @@ class OmniboxListTileLawsuitFile extends OmniboxListTileBase {
   final void Function()? onOpenLawsuit;
 
   OmniboxListTileLawsuitFile({
-    Key? key,
+    super.key,
     required this.lawsuit,
     required this.filename,
-    void Function()? onPressed,
+    super.onPressed,
     this.onOpenLawsuit,
     this.filenameMatches = const [],
     this.lawsuitNameMatches = const [],
     bool selected = false,
-  }) : super(key: key, onPressed: onPressed);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +48,7 @@ class OmniboxListTileLawsuitFile extends OmniboxListTileBase {
         ),
         subtitle: child,
         onTap: onPressed,
-        tileColor: isSelected ? Theme.of(context).selectedRowColor : null,
+        tileColor: isSelected ? Colors.blue[100] : null,
       ),
       child: Row(
         children: [

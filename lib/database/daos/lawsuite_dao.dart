@@ -8,7 +8,7 @@ part 'lawsuite_dao.g.dart';
 @DriftAccessor(tables: [Lawsuites, LawsuiteAgainsts])
 class LawsuiteDao extends DatabaseAccessor<UserDatabase>
     with _$LawsuiteDaoMixin {
-  LawsuiteDao(UserDatabase db) : super(db);
+  LawsuiteDao(super.db);
 
   // Creates
   Future<int> insertLawsuite(Insertable<Lawsuite> lawsuite) =>

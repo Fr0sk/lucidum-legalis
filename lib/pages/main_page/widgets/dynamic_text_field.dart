@@ -11,14 +11,14 @@ class DynamicTextField extends StatelessWidget {
   final int flex;
 
   const DynamicTextField({
-    Key? key,
+    super.key,
     this.onDelete,
     this.controller,
     this.label = '',
     this.readOnly = false,
     this.deleteTooltip,
     this.flex = 1,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -7,12 +7,12 @@ class SizedElevatedButton extends StatelessWidget {
   final double? height;
 
   const SizedElevatedButton({
-    Key? key,
+    super.key,
     required this.onPressed,
     this.width,
     this.height,
     required this.child,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

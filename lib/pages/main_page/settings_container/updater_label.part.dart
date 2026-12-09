@@ -1,7 +1,7 @@
 part of 'settings_container.dart';
 
 class _UpdaterLabel extends StatelessWidget {
-  const _UpdaterLabel({Key? key}) : super(key: key);
+  const _UpdaterLabel({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +19,7 @@ class _UpdaterLabel extends StatelessWidget {
           }
           return Text(
             text,
-            style: Theme.of(context).textTheme.caption,
+            style: Theme.of(context).textTheme.bodySmall,
           );
         },
       ),

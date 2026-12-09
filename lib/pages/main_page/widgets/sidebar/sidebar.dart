@@ -8,7 +8,7 @@ import 'sidebar_bottom_navigation.dart';
 import 'sidebar_tab.dart';
 
 class Siderbar extends StatefulWidget {
-  const Siderbar({Key? key}) : super(key: key);
+  const Siderbar({super.key});
 
   @override
   State<Siderbar> createState() => _SiderbarState();

@@ -8,12 +8,11 @@ class MatchedText extends StatelessWidget {
   final TextStyle? selectedTextStyle;
 
   const MatchedText(
-      {Key? key,
+      {super.key,
       required this.text,
       this.matches = const [],
       this.style,
-      this.selectedTextStyle})
-      : super(key: key);
+      this.selectedTextStyle});
 
   @override
   Widget build(BuildContext context) {

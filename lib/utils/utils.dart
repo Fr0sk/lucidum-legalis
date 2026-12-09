@@ -27,6 +27,9 @@ class Copy {
     File dest = File(p.join(destination.path, p.basename(source.path)));
 
     while (await dest.exists()) {
+      if (!context.mounted) {
+        return;
+      }
       final replace = await YesNoDialog.show(
         context: context,
         title: 'Replace File?'.tr(),
@@ -37,6 +40,9 @@ class Copy {
         break;
       }
 
+      if (!context.mounted) {
+        return;
+      }
       final newName = await TextInputDialog.show(
         context: context,
         defaultText: p.basename(source.path),
@@ -55,6 +61,9 @@ class Copy {
       List<String> paths, Directory destination, BuildContext context) async {
     for (var path in paths) {
       if (await File(path).exists()) {
+        if (!context.mounted) {
+          return;
+        }
         await Copy.file(File(path), destination, context);
       } else if (await Directory(path).exists()) {
         var newDirectory =

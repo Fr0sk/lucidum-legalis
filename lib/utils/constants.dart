@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lucidum_legalis/data/version.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:flutter_mdi_icons/flutter_mdi_icons.dart';
 
 class Fonts {
   static const logo = GoogleFonts.parisienne;
@@ -32,115 +32,115 @@ class AppColors {
 }
 
 class AppIcons {
-  static const add = Icon(MdiIcons.plusCircle);
-  static const edit = Icon(MdiIcons.pencil);
-  static const save = Icon(MdiIcons.contentSave);
-  static const delete = Icon(MdiIcons.trashCan);
-  static const search = Icon(MdiIcons.magnify);
+  static const add = Icon(Mdi.plusCircle);
+  static const edit = Icon(Mdi.pencil);
+  static const save = Icon(Mdi.contentSave);
+  static const delete = Icon(Mdi.trashCan);
+  static const search = Icon(Mdi.magnify);
 
-  static const client = Icon(MdiIcons.account);
-  static const clientCompany = Icon(MdiIcons.officeBuilding);
-  static const clientSettings = Icon(MdiIcons.accountCog);
-  static const clientCompanySettings = Icon(MdiIcons.officeBuildingCog);
-  static const addClient = Icon(MdiIcons.accountPlus);
+  static const client = Icon(Mdi.account);
+  static const clientCompany = Icon(Mdi.officeBuilding);
+  static const clientSettings = Icon(Mdi.accountCog);
+  static const clientCompanySettings = Icon(Mdi.officeBuildingCog);
+  static const addClient = Icon(Mdi.accountPlus);
 
-  static const lawsuit = Icon(MdiIcons.fileDocumentOutline);
+  static const lawsuit = Icon(Mdi.fileDocumentOutline);
   static const lawsuiteOpened = Icon(
-    MdiIcons.fileDocumentOutline,
+    Mdi.fileDocumentOutline,
     color: Colors.blue,
   );
   static const lawsuiteWaiting = Icon(
-    MdiIcons.fileClockOutline,
+    Mdi.fileClockOutline,
     color: Colors.blueGrey,
   );
   static const lawsuiteClosed = Icon(
-    MdiIcons.fileCertificateOutline,
+    Mdi.fileCertificateOutline,
     color: Colors.green,
   );
   static const lawsuiteAttention = Icon(
-    MdiIcons.fileAlertOutline,
+    Mdi.fileAlertOutline,
     color: Colors.orange,
   );
   static const lawsuiteOpenedDisabled = Icon(
-    MdiIcons.fileDocumentOutline,
+    Mdi.fileDocumentOutline,
     color: Colors.grey,
   );
   static const lawsuiteWaitingDisabled = Icon(
-    MdiIcons.fileClockOutline,
+    Mdi.fileClockOutline,
     color: Colors.grey,
   );
   static const lawsuiteClosedDisabled = Icon(
-    MdiIcons.fileCertificateOutline,
+    Mdi.fileCertificateOutline,
     color: Colors.grey,
   );
   static const lawsuiteAttentionDisabled = Icon(
-    MdiIcons.fileAlertOutline,
+    Mdi.fileAlertOutline,
     color: Colors.grey,
   );
-  static const addLawsuite = Icon(MdiIcons.filePlus);
-  static const lawsuiteSettings = Icon(MdiIcons.fileCog);
-  static const lawsuiteSearch = Icon(MdiIcons.fileSearch);
-  static const lawsuiteRemoveAssociation = Icon(MdiIcons.fileRemoveOutline);
+  static const addLawsuite = Icon(Mdi.filePlus);
+  static const lawsuiteSettings = Icon(Mdi.fileCog);
+  static const lawsuiteSearch = Icon(Mdi.fileSearch);
+  static const lawsuiteRemoveAssociation = Icon(Mdi.fileRemoveOutline);
 
-  static const reminderAdd = Icon(MdiIcons.clipboardTextClock);
-  static const reminderDeadline = Icon(MdiIcons.calendarClockOutline);
-  static const reminderRemainingTime = Icon(MdiIcons.timerOutline);
+  static const reminderAdd = Icon(Mdi.clipboardTextClock);
+  static const reminderDeadline = Icon(Mdi.calendarClockOutline);
+  static const reminderRemainingTime = Icon(Mdi.timerOutline);
 
-  static const information = Icon(MdiIcons.information);
-  static const files = Icon(MdiIcons.folder);
-  static const notes = Icon(MdiIcons.noteMultiple);
-  static const addNnote = Icon(MdiIcons.notePlus);
-  static const loading = Icon(MdiIcons.loading);
-  static const close = Icon(MdiIcons.close);
-  static const settings = Icon(MdiIcons.cog);
-  static const back = Icon(MdiIcons.arrowLeft);
-  static const folder = Icon(MdiIcons.folder);
-  static const fileUnkown = Icon(MdiIcons.fileQuestion);
-  static const fileAdd = Icon(MdiIcons.filePlus);
-  static const fileUpload = Icon(MdiIcons.fileUpload);
-  static const copy = Icon(MdiIcons.contentCopy);
-  static const cut = Icon(MdiIcons.contentCut);
-  static const paste = Icon(MdiIcons.contentPaste);
-  static const notification = Icon(MdiIcons.bell);
+  static const information = Icon(Mdi.information);
+  static const files = Icon(Mdi.folder);
+  static const notes = Icon(Mdi.noteMultiple);
+  static const addNnote = Icon(Mdi.notePlus);
+  static const loading = Icon(Mdi.loading);
+  static const close = Icon(Mdi.close);
+  static const settings = Icon(Mdi.cog);
+  static const back = Icon(Mdi.arrowLeft);
+  static const folder = Icon(Mdi.folder);
+  static const fileUnkown = Icon(Mdi.fileQuestion);
+  static const fileAdd = Icon(Mdi.filePlus);
+  static const fileUpload = Icon(Mdi.fileUpload);
+  static const copy = Icon(Mdi.contentCopy);
+  static const cut = Icon(Mdi.contentCut);
+  static const paste = Icon(Mdi.contentPaste);
+  static const notification = Icon(Mdi.bell);
 
   static const fileWordColored = Icon(
-    MdiIcons.fileWord,
+    Mdi.fileWord,
     color: Colors.indigo,
   );
   static const fileExcelColored = Icon(
-    MdiIcons.fileExcel,
+    Mdi.fileExcel,
     color: Colors.green,
   );
   static const filePowerpointColored = Icon(
-    MdiIcons.filePowerpoint,
+    Mdi.filePowerpoint,
     color: Colors.orange,
   );
   static const filePdfColored = Icon(
-    MdiIcons.filePdfBox,
+    Mdi.filePdfBox,
     color: Colors.red,
   );
   static const fileImageColored = Icon(
-    MdiIcons.fileImage,
+    Mdi.fileImage,
     color: Colors.cyan,
   );
   static const fileMusicColored = Icon(
-    MdiIcons.fileMusic,
+    Mdi.fileMusic,
     color: Colors.lightBlue,
   );
   static const folderColored = Icon(
-    MdiIcons.folder,
+    Mdi.folder,
     color: Colors.amber,
   );
   static const folderAddColored = Icon(
-    MdiIcons.folderPlus,
+    Mdi.folderPlus,
     color: Colors.amber,
   );
   static const folderOpenColored = Icon(
-    MdiIcons.folderOpen,
+    Mdi.folderOpen,
     color: Colors.amber,
   );
   static const textFileColored = Icon(
-    MdiIcons.stickerTextOutline,
+    Mdi.stickerTextOutline,
     color: Colors.blueGrey,
   );
 }

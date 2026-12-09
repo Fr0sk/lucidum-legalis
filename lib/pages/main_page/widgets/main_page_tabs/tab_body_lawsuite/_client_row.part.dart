@@ -8,19 +8,19 @@ class _ClientRow extends StatelessWidget {
   final void Function()? onDeletePressed;
 
   const _ClientRow({
-    Key? key,
+    super.key,
     required this.name,
     required this.createdAt,
     this.icon,
     this.onPressed,
     this.onDeletePressed,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
     return TextButton(
       style: TextButton.styleFrom(
-          primary: Theme.of(context).textTheme.bodyText1?.color),
+          foregroundColor: Theme.of(context).textTheme.bodyLarge?.color),
       onPressed: onPressed,
       child: SizedBox(
         height: 40,

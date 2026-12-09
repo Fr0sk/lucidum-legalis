@@ -14,11 +14,11 @@ class Omnibox extends StatelessWidget {
   final _focusNode = FocusNode();
 
   Omnibox({
-    Key? key,
+    super.key,
     required this.controller,
     required this.width,
     required this.height,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -55,9 +55,9 @@ class Omnibox extends StatelessWidget {
                           children: [
                             Padding(
                               padding: const EdgeInsets.all(8.0),
-                              child: RawKeyboardListener(
+                              child: KeyboardListener(
                                 focusNode: FocusNode(),
-                                onKey: controller.onKeyPressed,
+                                onKeyEvent: controller.onKeyPressed,
                                 child: ValueListenableBuilder<String>(
                                   valueListenable: controller.hintText,
                                   builder: (_, hint, __) => TextField(

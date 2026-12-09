@@ -10,12 +10,11 @@ class SidebarBottomNavigation extends StatefulWidget {
   final Widget bottomMenu;
 
   const SidebarBottomNavigation(
-      {Key? key,
+      {super.key,
       this.onClientsPressed,
       this.onLawsuitesPressed,
       required this.bottomMenu,
-      this.controller})
-      : super(key: key);
+      this.controller});
 
   @override
   State<SidebarBottomNavigation> createState() =>

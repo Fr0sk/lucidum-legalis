@@ -8,13 +8,12 @@ class _AddressCard extends StatelessWidget {
   final bool readOnly;
 
   const _AddressCard(
-      {Key? key,
+      {super.key,
       required this.streetController,
       required this.zipCodeController,
       required this.cityController,
       required this.readOnly,
-      required this.type})
-      : super(key: key);
+      required this.type});
 
   @override
   Widget build(BuildContext context) {

@@ -1,31 +1,11 @@
-/*// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility that Flutter provides. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:lucidum_legalis/main.dart';
+import 'package:lucidum_legalis/data/version.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(MyApp());
-
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('versions compare by major, minor and incremental parts', () {
+    expect(Version.parse('1.2.3') > Version.parse('1.2.2'), isTrue);
+    expect(Version.parse('1.3.0') > Version.parse('1.2.9'), isTrue);
+    expect(Version.parse('2.0.0') > Version.parse('1.9.9'), isTrue);
+    expect(Version.parse('1.2.3') > Version.parse('1.2.3'), isFalse);
   });
 }
-*/

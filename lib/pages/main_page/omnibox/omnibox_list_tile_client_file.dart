@@ -16,15 +16,15 @@ class OmniboxListTileClientFile extends OmniboxListTileBase {
   final void Function()? onOpenClient;
 
   OmniboxListTileClientFile({
-    Key? key,
+    super.key,
     required this.client,
     required this.filename,
-    void Function()? onPressed,
+    super.onPressed,
     this.onOpenClient,
     this.filenameMatches = const [],
     this.clientNameMatches = const [],
     bool selected = false,
-  }) : super(key: key, onPressed: onPressed);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +48,7 @@ class OmniboxListTileClientFile extends OmniboxListTileBase {
         ),
         subtitle: child,
         onTap: onPressed,
-        tileColor: isSelected ? Theme.of(context).selectedRowColor : null,
+        tileColor: isSelected ? Colors.blue[100] : null,
       ),
       child: Row(
         children: [

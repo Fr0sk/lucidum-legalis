@@ -6,11 +6,11 @@ class _IdentificationCard extends StatelessWidget {
   final List<_AgainstController> againstControllers;
 
   const _IdentificationCard({
-    Key? key,
+    super.key,
     required this.lawsuiteId,
     required this.againstControllers,
     this.editMode = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +18,7 @@ class _IdentificationCard extends StatelessWidget {
       title: Row(
         children: [
           Text('Against Identification'.tr(),
-              style: Theme.of(context).textTheme.headline6),
+              style: Theme.of(context).textTheme.titleLarge),
           const Spacer(),
           if (editMode)
             TextButton(
@@ -92,7 +92,7 @@ class _IdentificationCard extends StatelessWidget {
                   'No opposing party'.tr(),
                   style: Theme.of(context)
                       .textTheme
-                      .caption
+                      .bodySmall
                       ?.copyWith(fontStyle: FontStyle.italic),
                 ),
               );

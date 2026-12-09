@@ -8,13 +8,12 @@ class _Identification extends StatelessWidget {
   final bool readOnly;
 
   const _Identification(
-      {Key? key,
+      {super.key,
       required this.idNumberController,
       required this.taxNumberController,
       required this.civilStatusController,
       required this.readOnly,
-      required this.type})
-      : super(key: key);
+      required this.type});
 
   @override
   Widget build(BuildContext context) {

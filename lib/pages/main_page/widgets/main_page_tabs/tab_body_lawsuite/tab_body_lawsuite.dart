@@ -28,9 +28,8 @@ part '_against_controller.part.dart';
 class TabBodyLawsuite extends TabBodyBase<Lawsuite> {
   final _LawsuiteInformationTab _lawsuiteInformationTab;
 
-  TabBodyLawsuite({required TabState<Lawsuite> state, Key? key})
-      : _lawsuiteInformationTab = _LawsuiteInformationTab(tabState: state),
-        super(key: key, state: state);
+  TabBodyLawsuite({required super.state, super.key})
+      : _lawsuiteInformationTab = _LawsuiteInformationTab(tabState: state);
 
   @override
   Widget build(BuildContext context) {

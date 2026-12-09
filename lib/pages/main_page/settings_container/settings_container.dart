@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:badges/badges.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:lucidum_legalis/dialogs/release_notes_dialog.dart';
@@ -17,8 +16,7 @@ class SettingsContainer extends StatelessWidget {
   final double width;
   final void Function()? onDismiss;
 
-  const SettingsContainer({Key? key, this.onDismiss, required this.width})
-      : super(key: key);
+  const SettingsContainer({super.key, this.onDismiss, required this.width});
 
   @override
   Widget build(BuildContext context) {

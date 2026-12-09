@@ -13,6 +13,10 @@ class AppDirectories {
       _appDocDir = Directory(
           p.join((await getApplicationDocumentsDirectory()).path, App.title));
     }
+
+    await _appDocDir.create(recursive: true);
+    await clientsDir.create(recursive: true);
+    await lawsuitsDir.create(recursive: true);
   }
 
   static late final Directory _appDocDir;

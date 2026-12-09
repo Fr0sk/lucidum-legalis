@@ -11,8 +11,7 @@ class SidebarClientListTile extends StatelessWidget {
   final Client client;
   final void Function()? onTap;
 
-  const SidebarClientListTile({Key? key, required this.client, this.onTap})
-      : super(key: key);
+  const SidebarClientListTile({super.key, required this.client, this.onTap});
 
   @override
   Widget build(BuildContext context) {
