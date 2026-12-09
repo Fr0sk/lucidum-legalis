@@ -8,7 +8,9 @@ import 'package:lucidum_legalis/main.dart';
 import 'package:lucidum_legalis/pages/main_page/omnibox/omnibox_list_tile_base.dart';
 import 'package:lucidum_legalis/pages/main_page/omnibox/omnibox_list_tile_client.dart';
 import 'package:lucidum_legalis/pages/main_page/omnibox/omnibox_list_tile_client_file.dart';
+import 'package:lucidum_legalis/pages/main_page/omnibox/omnibox_list_tile_client_folder.dart';
 import 'package:lucidum_legalis/pages/main_page/omnibox/omnibox_list_tile_lawsuit.dart';
+import 'package:lucidum_legalis/pages/main_page/omnibox/omnibox_list_tile_lawsuit_folder.dart';
 import 'package:lucidum_legalis/services/app_directories.dart';
 import 'package:lucidum_legalis/utils/extensions.dart';
 import 'package:path/path.dart' as p;
@@ -20,6 +22,8 @@ class OmniboxController {
   final _lawsuits = <Lawsuite>[];
   final _clientFiles = <String>[];
   final _lawsuitFiles = <String>[];
+  final _clientFolders = <String>[];
+  final _lawsuitFolders = <String>[];
   final selected = ValueNotifier<int>(0);
   final searchClients = ValueNotifier<bool>(true);
   final searchLawsuits = ValueNotifier<bool>(true);
@@ -52,8 +56,14 @@ class OmniboxController {
       _highlightSelectedWidget();
     });
 
-    _watchFiles(base: AppDirectories.clientsDir, dest: _clientFiles);
-    _watchFiles(base: AppDirectories.lawsuitsDir, dest: _lawsuitFiles);
+    _watchDirectory(
+        base: AppDirectories.clientsDir,
+        files: _clientFiles,
+        folders: _clientFolders);
+    _watchDirectory(
+        base: AppDirectories.lawsuitsDir,
+        files: _lawsuitFiles,
+        folders: _lawsuitFolders);
 
     searchClients.addListener(_rebuildSearchResults);
     searchLawsuits.addListener(_rebuildSearchResults);
@@ -151,31 +161,48 @@ class OmniboxController {
 
   void _openSelected() => searchResults[selected.value].onPressed?.call();
 
-  void _watchFiles({required Directory base, required List<String> dest}) {
+  void _watchDirectory({
+    required Directory base,
+    required List<String> files,
+    required List<String> folders,
+  }) {
     base.list(recursive: true).listen((event) {
+      final subpath = event.path.substring(base.path.length + 1);
       if (event is File) {
-        dest.add(event.path.substring(base.path.length + 1));
+        files.add(subpath);
+      } else if (event is Directory) {
+        folders.add(subpath);
       }
     }).onDone(() {
       _rebuildSearchResults();
     });
 
     base.watch(recursive: true).listen((event) {
-      if (event.isDirectory || event is FileSystemModifyEvent) {
+      if (event is FileSystemModifyEvent) {
         return;
       }
 
       final subpath = event.path.substring(base.path.length + 1);
 
       if (event is FileSystemCreateEvent) {
-        dest.add(subpath);
+        if (event.isDirectory) {
+          folders.add(subpath);
+        } else {
+          files.add(subpath);
+        }
       } else if (event is FileSystemDeleteEvent) {
-        dest.remove(subpath);
+        files.remove(subpath);
+        folders.remove(subpath);
       } else if (event is FileSystemMoveEvent) {
         final destination = event.destination?.substring(base.path.length + 1);
         if (destination != null) {
-          dest.remove(subpath);
-          dest.add(destination);
+          files.remove(subpath);
+          folders.remove(subpath);
+          if (event.isDirectory) {
+            folders.add(destination);
+          } else {
+            files.add(destination);
+          }
         }
       }
 
@@ -196,6 +223,8 @@ class OmniboxController {
     }
 
     if (searchFiles.value) {
+      tempSearchResults.addAll(_clientFoldersSearchResults(pattern));
+      tempSearchResults.addAll(_lawsuitFoldersSearchResults(pattern));
       tempSearchResults.addAll(_clientFilesSearchResuts(pattern));
       tempSearchResults.addAll(_lawsuitFilesSearchResuts(pattern));
     }
@@ -244,6 +273,105 @@ class OmniboxController {
       }
     }
 
+    return searchResults;
+  }
+
+  List<OmniboxListTileBase> _clientFoldersSearchResults(String pattern) {
+    final searchResults = <OmniboxListTileBase>[];
+    final subSearchResults = <OmniboxListTileBase>[];
+
+    for (final f in _clientFolders) {
+      try {
+        final split = p.split(f);
+        if (split.length < 2) {
+          // Skip the client root folder
+          continue;
+        }
+
+        final clientId = split.first;
+        final client = _clients.firstWhere((c) => c.id == int.parse(clientId));
+        final path = f.substring(clientId.length + 1);
+
+        final pathMatches = path.search(pattern);
+        final clientNameMatches = client.name.search(pattern);
+
+        final widget = OmniboxListTileClientFolder(
+          client: client,
+          folder: path,
+          folderMatches: pathMatches,
+          clientNameMatches: clientNameMatches,
+          onPressed: () async {
+            await api.openClient(id: client.id, folder: path);
+            api.closeOmnibox();
+          },
+          onOpenInExplorer: () async {
+            await api.openFile(
+              file: p.join(AppDirectories.clientsDir.path, f),
+            );
+            api.closeOmnibox();
+          },
+        );
+
+        if (pattern.isEmpty || pathMatches.isNotEmpty) {
+          searchResults.add(widget);
+        } else if (clientNameMatches.isNotEmpty) {
+          subSearchResults.add(widget);
+        }
+      } catch (_) {
+        // Client not found on list
+      }
+    }
+    searchResults.addAll(subSearchResults);
+    return searchResults;
+  }
+
+  List<OmniboxListTileBase> _lawsuitFoldersSearchResults(String pattern) {
+    final searchResults = <OmniboxListTileBase>[];
+    final subSearchResults = <OmniboxListTileBase>[];
+
+    for (final f in _lawsuitFolders) {
+      try {
+        final split = p.split(f);
+        if (split.length < 2) {
+          // Skip the lawsuit root folder
+          continue;
+        }
+
+        final lawsuitId = split.first;
+        final lawsuit =
+            _lawsuits.firstWhere((c) => c.id == int.parse(lawsuitId));
+        final path = f.substring(lawsuitId.length + 1);
+
+        final pathMatches = path.search(pattern);
+        final lawsuitNameMatches = lawsuit.name.search(pattern);
+
+        final widget = OmniboxListTileLawsuitFolder(
+          lawsuit: lawsuit,
+          folder: path,
+          folderMatches: pathMatches,
+          lawsuitNameMatches: lawsuitNameMatches,
+          onPressed: () async {
+            await api.openLawsuit(id: lawsuit.id, folder: path);
+            api.closeOmnibox();
+          },
+          onOpenInExplorer: () async {
+            await api.openFile(
+              file: p.join(AppDirectories.lawsuitsDir.path, f),
+            );
+            api.closeOmnibox();
+          },
+        );
+
+        if (pattern.isEmpty || pathMatches.isNotEmpty) {
+          searchResults.add(widget);
+        } else if (lawsuitNameMatches.isNotEmpty) {
+          subSearchResults.add(widget);
+        }
+      } catch (_) {
+        // Lawsuit not found on list
+      }
+    }
+    searchResults.addAll(subSearchResults);
     return searchResults;
   }
 

@@ -16,11 +16,12 @@ class FileExplorerController extends ValueNotifier<String> {
 
   FileExplorerController({
     this.startPath = '',
+    String? initialPath,
     this.onlySubdirectories = true,
     this.watch = false,
     this.fileSelected,
     this.linkSelected,
-  }) : super(Directory(startPath).path) {
+  }) : super(Directory(initialPath ?? startPath).path) {
     if (watch) {
       _watchDir();
     }

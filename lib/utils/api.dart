@@ -135,7 +135,8 @@ class Api {
 
   Future<bool> openFile({required String file}) => launchUrlString(file);
 
-  Future<void> openClient({required int id, bool editMode = false}) async {
+  Future<void> openClient(
+      {required int id, bool editMode = false, String? folder}) async {
     // Checks if there is a client tab with the same ID opened and
     // retreives it's index
     var idx = tabs.indexWhere((ts) => ts is TabState<Client> && ts.id == id);
@@ -148,18 +149,24 @@ class Api {
         id: id,
         dataStream: userDatabase.clientDao.watchClientById(id),
         edit: editMode,
+        initialFolder: folder,
       ));
     } else {
       // Removes the TabState from the history.
       // It will be added as the last element later
       tabHistory.remove(tabs[idx]);
+
+      if (folder != null) {
+        tabs[idx].folder.value = FolderRequest(folder);
+      }
     }
 
     // Adds the new or existing TabState to the end of history
     tabHistory.add(tabs[idx]);
   }
 
-  Future<void> openLawsuit({required int id, bool editMode = false}) async {
+  Future<void> openLawsuit(
+      {required int id, bool editMode = false, String? folder}) async {
     // Checks if there is a Lawsuite tab with the same ID opened and
     // retreives it's index
     var idx = tabs.indexWhere((ts) => ts is TabState<Lawsuite> && ts.id == id);
@@ -172,11 +179,16 @@ class Api {
         id: id,
         dataStream: userDatabase.lawsuiteDao.watchLawsuiteById(id),
         edit: editMode,
+        initialFolder: folder,
       ));
     } else {
       // Removes the TabState from the history.
       // It will be added as the last element later
       tabHistory.remove(tabs[idx]);
+
+      if (folder != null) {
+        tabs[idx].folder.value = FolderRequest(folder);
+      }
     }
 
     // Adds the new or existing TabState to the end of history

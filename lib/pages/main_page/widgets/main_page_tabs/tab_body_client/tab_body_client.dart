@@ -19,6 +19,7 @@ import 'package:lucidum_legalis/widgets/custom_tabs.dart';
 import 'package:lucidum_legalis/widgets/flexible_text_field.dart';
 import 'package:lucidum_legalis/widgets/titled_card.dart';
 import 'package:drift/drift.dart' as drift;
+import 'package:path/path.dart' as p;
 
 import '../information_header.dart';
 import '../tab_body_base.dart';
@@ -40,43 +41,56 @@ class TabBodyClient extends TabBodyBase<Client> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        CustomTabs(
-          headers: [
-            ButtonGroupItem(
-              icon: AppIcons.information,
-              label: Text('Information'.tr(context: context)),
-            ),
-            ButtonGroupItem(
-              icon: AppIcons.lawsuit,
-              label: Text('Lawsuites'.tr(context: context)),
-            ),
-            ButtonGroupItem(
-              icon: AppIcons.files,
-              label: Text('Files'.tr(context: context)),
+    final root = AppDirectories.getClientDir(id: state.id).path;
+
+    return ValueListenableBuilder<FolderRequest?>(
+      valueListenable: state.folder,
+      builder: (context, folderRequest, _) {
+        final folder = folderRequest?.path;
+
+        return Column(
+          children: [
+            CustomTabs(
+              key: ValueKey(folderRequest),
+              startIndex: folderRequest == null ? 0 : 2,
+              headers: [
+                ButtonGroupItem(
+                  icon: AppIcons.information,
+                  label: Text('Information'.tr(context: context)),
+                ),
+                ButtonGroupItem(
+                  icon: AppIcons.lawsuit,
+                  label: Text('Lawsuites'.tr(context: context)),
+                ),
+                ButtonGroupItem(
+                  icon: AppIcons.files,
+                  label: Text('Files'.tr(context: context)),
+                ),
+              ],
+              bodies: [
+                _clientInformationTab,
+                StreamBuilder<List<Lawsuite>>(
+                  stream: api.database.clientLawsuiteDao
+                      .watchLawsuitesByClientId(state.id),
+                  builder: (_, snapshot) => _LawsuitesTab(
+                    clientId: state.id,
+                    lawsuites: snapshot.data ?? [],
+                  ),
+                ),
+                ValueListenableBuilder<Client?>(
+                  valueListenable: state.dataNotifier,
+                  builder: (_, client, __) => FileExplorerTab(
+                    basePathMask: client?.name,
+                    path: root,
+                    initialPath:
+                        folder == null ? null : p.join(root, folder),
+                  ),
+                ),
+              ],
             ),
           ],
-          bodies: [
-            _clientInformationTab,
-            StreamBuilder<List<Lawsuite>>(
-              stream: api.database.clientLawsuiteDao
-                  .watchLawsuitesByClientId(state.id),
-              builder: (_, snapshot) => _LawsuitesTab(
-                clientId: state.id,
-                lawsuites: snapshot.data ?? [],
-              ),
-            ),
-            ValueListenableBuilder<Client?>(
-              valueListenable: state.dataNotifier,
-              builder: (_, client, __) => FileExplorerTab(
-                basePathMask: client?.name,
-                path: AppDirectories.getClientDir(id: state.id).path,
-              ),
-            ),
-          ],
-        ),
-      ],
+        );
+      },
     );
   }
 }

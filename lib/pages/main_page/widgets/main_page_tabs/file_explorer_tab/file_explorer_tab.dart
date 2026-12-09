@@ -18,12 +18,15 @@ part '_toolbar.part.dart';
 
 class FileExplorerTab extends StatelessWidget {
   final String path;
+  final String? initialPath;
   final String? basePathMask;
   final FileExplorerController _controller;
 
-  FileExplorerTab({super.key, required this.path, this.basePathMask})
+  FileExplorerTab(
+      {super.key, required this.path, this.initialPath, this.basePathMask})
       : _controller = FileExplorerController(
             startPath: path,
+            initialPath: initialPath,
             watch: true,
             fileSelected: (file) async {
               launchUrlString(file.path);
