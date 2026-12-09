@@ -31,6 +31,7 @@ class YesNoDialog {
           ),
         ],
       ),
+      reverseBtnOrder: true,
       btnCancelText: 'No'.tr(),
       btnCancelOnPress: () => result = false,
       btnOkText: 'Yes'.tr(),
