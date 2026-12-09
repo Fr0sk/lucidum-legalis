@@ -1,12 +1,12 @@
 part of 'settings_container.dart';
 
 class _ListTileUpdates extends StatelessWidget {
-  const _ListTileUpdates({super.key});
+  const _ListTileUpdates();
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      title: Text('Updates'.tr()),
+      title: Text('Updates'.tr(context: context)),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -21,7 +21,7 @@ class _ListTileUpdates extends StatelessWidget {
                     width: 400,
                     child: CheckboxListTile(
                         title:
-                            Text('Automatic check and download updates'.tr()),
+                            Text('Automatic check and download updates'.tr(context: context)),
                         //controlAffinity: ListTileControlAffinity.leading,
                         value: autoUpdaterEnabled,
                         onChanged: (enabled) => appSettings
@@ -38,7 +38,7 @@ class _ListTileUpdates extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: OutlinedButton(
-                  child: Text('Check for updates'.tr()),
+                  child: Text('Check for updates'.tr(context: context)),
                   onPressed: () async {
                     await updaterService.checkForUpdates();
                   },
@@ -57,7 +57,7 @@ class _ListTileUpdates extends StatelessWidget {
                   child: SizedBox(
                     width: 125,
                     child: OutlinedButton(
-                      child: Text('Restart'.tr()),
+                      child: Text('Restart'.tr(context: context)),
                       onPressed: () {
                         restart();
                       },
@@ -70,7 +70,7 @@ class _ListTileUpdates extends StatelessWidget {
                 child: SizedBox(
                   width: 125,
                   child: OutlinedButton(
-                    child: Text('Exit'.tr()),
+                    child: Text('Exit'.tr(context: context)),
                     onPressed: () => exit(0),
                   ),
                 ),
@@ -88,7 +88,7 @@ class _ListTileUpdates extends StatelessWidget {
           ),
           TextButton(
             onPressed: () => ReleaseNotesDialog.show(context: context),
-            child: Text('View Release Notes'.tr()),
+            child: Text('View Release Notes'.tr(context: context)),
           ),
         ],
       ),

@@ -8,7 +8,6 @@ class _OmniboxChip extends StatelessWidget {
   final void Function() onPressed;
 
   const _OmniboxChip({
-    super.key,
     required this.valueListenable,
     required this.avatar,
     required this.label,

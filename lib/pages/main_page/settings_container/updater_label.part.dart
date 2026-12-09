@@ -1,7 +1,7 @@
 part of 'settings_container.dart';
 
 class _UpdaterLabel extends StatelessWidget {
-  const _UpdaterLabel({super.key});
+  const _UpdaterLabel();
 
   @override
   Widget build(BuildContext context) {
@@ -12,10 +12,10 @@ class _UpdaterLabel extends StatelessWidget {
         builder: (_, dateChecked, __) {
           var text = '';
           if (hasUpdates) {
-            text = 'Restart to install the latest update'.tr();
+            text = 'Restart to install the latest update'.tr(context: context);
           } else if (dateChecked != null) {
             text = 'Updated. Last check: {}'
-                .tr(args: [DateFormat('dd MMM yy hh:mm').format(dateChecked)]);
+                .tr(context: context, args: [DateFormat('dd MMM yy hh:mm').format(dateChecked)]);
           }
           return Text(
             text,

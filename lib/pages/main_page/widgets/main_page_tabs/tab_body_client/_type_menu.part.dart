@@ -5,7 +5,6 @@ class _TypeMenu extends StatelessWidget {
   final void Function(ClientType newState)? onChanged;
 
   const _TypeMenu({
-    super.key,
     required this.type,
     this.onChanged,
   });
@@ -26,7 +25,7 @@ class _TypeMenu extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(0, 0, 0, 15),
               child:
-                  Text('Type'.tr(), style: Theme.of(context).textTheme.bodySmall),
+                  Text('Type'.tr(context: context), style: Theme.of(context).textTheme.bodySmall),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(0, 20, 0, 0),
@@ -45,7 +44,7 @@ class _TypeMenu extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(0, 8, 8, 8),
                       child: Text(
-                        'Singular'.tr(),
+                        'Singular'.tr(context: context),
                       ),
                     ),
                   ),
@@ -54,7 +53,7 @@ class _TypeMenu extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(0, 8, 8, 8),
                       child: Text(
-                        'Colective'.tr(),
+                        'Colective'.tr(context: context),
                       ),
                     ),
                   ),

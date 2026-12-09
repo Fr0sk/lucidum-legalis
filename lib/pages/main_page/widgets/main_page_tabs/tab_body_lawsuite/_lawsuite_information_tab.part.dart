@@ -13,7 +13,7 @@ class _LawsuiteInformationTab extends StatelessWidget {
   final _againstControllers = <_AgainstController>[];
   final _nameTextFieldFocusNode = FocusNode();
 
-  _LawsuiteInformationTab({super.key, required this.tabState});
+  _LawsuiteInformationTab({required this.tabState});
 
   Future<void> _onSave() async {
     final lawsuite = tabState.dataNotifier.value;
@@ -50,10 +50,10 @@ class _LawsuiteInformationTab extends StatelessWidget {
     if (lawsuite != null) {
       final result = await YesNoDialog.show(
           context: context,
-          title: 'Delete {}?'.tr(args: [lawsuite.name]),
+          title: 'Delete {}?'.tr(context: context, args: [lawsuite.name]),
           description:
               'This action will also delete all the files associated with this lawsuite.'
-                  .tr());
+                  .tr(context: context));
       if (result) {
         api.closeTab(tabState: tabState);
         api.deleteLawsuite(lawsuite);
@@ -105,14 +105,61 @@ class _LawsuiteInformationTab extends StatelessWidget {
               child: Column(
                 children: [
                   InformationHeader(
-                    title: 'Lawsuite: {}'.tr(args: ['${lawsuite.id}']),
+                    titleWidget: StreamBuilder<List<Client>>(
+                      stream: api.database.clientLawsuiteDao
+                          .watchClientsByLawsuiteId(lawsuite.id),
+                      builder: (context, snapshot) {
+                        final title = 'Lawsuite: {}'
+                            .tr(context: context, args: ['${lawsuite.id}']);
+                        final names = (snapshot.data ?? const <Client>[])
+                            .map((client) => client.name)
+                            .join(', ');
+
+                        if (names.isEmpty) {
+                          return Text(title);
+                        }
+
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(title),
+                            const SizedBox(height: 2),
+                            Row(
+                              children: [
+                                const IconTheme(
+                                  data: IconThemeData(
+                                    size: 16,
+                                    color: Colors.grey,
+                                  ),
+                                  child: AppIcons.client,
+                                ),
+                                const SizedBox(width: 4),
+                                Expanded(
+                                  child: Text(
+                                    names,
+                                    maxLines: 1,
+                                    softWrap: false,
+                                    overflow: TextOverflow.fade,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(color: Colors.grey),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        );
+                      },
+                    ),
                     editMode: state.edit,
                     icon: IconUtils.lawsuiteIcon(lawsuite.state),
                     onEdit: state.toggleEdit,
                     onSave: _onSave,
                     onDelete: () => _onDelete(context),
                     onRight: Tooltip(
-                      message: 'Add reminder'.tr(),
+                      message: 'Add reminder'.tr(context: context),
                       child: IconButton(
                           onPressed: () async {
                             final reminderId =
@@ -126,7 +173,7 @@ class _LawsuiteInformationTab extends StatelessWidget {
                         FlexibleTextField(
                           controller: _nameController,
                           readOnly: !state.edit,
-                          decoration: InputDecoration(labelText: 'Name'.tr()),
+                          decoration: InputDecoration(labelText: 'Name'.tr(context: context)),
                           focusNode: _nameTextFieldFocusNode,
                         ),
                         _StateMenu(
@@ -142,7 +189,7 @@ class _LawsuiteInformationTab extends StatelessWidget {
                     editMode: state.edit,
                   ),
                   TitledCard(
-                    titleText: 'Judgement'.tr(),
+                    titleText: 'Judgement'.tr(context: context),
                     child: Column(
                       children: [
                         Row(
@@ -150,12 +197,12 @@ class _LawsuiteInformationTab extends StatelessWidget {
                             FlexibleTextField(
                               controller: _processNumberController,
                               readOnly: !state.edit,
-                              labelText: 'Process Number'.tr(),
+                              labelText: 'Process Number'.tr(context: context),
                             ),
                             FlexibleTextField(
                               controller: _legalSupportController,
                               readOnly: !state.edit,
-                              labelText: 'Legal Support Number'.tr(),
+                              labelText: 'Legal Support Number'.tr(context: context),
                             ),
                           ],
                         ),
@@ -164,12 +211,12 @@ class _LawsuiteInformationTab extends StatelessWidget {
                             FlexibleTextField(
                               controller: _districtController,
                               readOnly: !state.edit,
-                              labelText: 'District'.tr(),
+                              labelText: 'District'.tr(context: context),
                             ),
                             FlexibleTextField(
                               controller: _courtController,
                               readOnly: !state.edit,
-                              labelText: 'Court'.tr(),
+                              labelText: 'Court'.tr(context: context),
                             ),
                           ],
                         ),
@@ -178,12 +225,12 @@ class _LawsuiteInformationTab extends StatelessWidget {
                             FlexibleTextField(
                               controller: _judgementController,
                               readOnly: !state.edit,
-                              labelText: 'Judge/Section'.tr(),
+                              labelText: 'Judge/Section'.tr(context: context),
                             ),
                             FlexibleTextField(
                               controller: _formController,
                               readOnly: !state.edit,
-                              labelText: 'Form'.tr(),
+                              labelText: 'Form'.tr(context: context),
                             ),
                           ],
                         ),
@@ -196,7 +243,7 @@ class _LawsuiteInformationTab extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: Text(
-                          'Created at {}'.tr(
+                          'Created at {}'.tr(context: context, 
                             args: [
                               DateFormat('dd-MM-yyyy')
                                   .format(lawsuite.createdAt),

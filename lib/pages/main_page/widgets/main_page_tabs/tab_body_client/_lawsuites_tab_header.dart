@@ -17,8 +17,7 @@ class _LawsuitesTabHeader extends StatelessWidget {
   final void Function()? onClosedPressed;
 
   const _LawsuitesTabHeader(
-      {super.key,
-      required this.opened,
+      {required this.opened,
       required this.attention,
       required this.waiting,
       required this.closed,
@@ -39,7 +38,7 @@ class _LawsuitesTabHeader extends StatelessWidget {
       child: Row(
         children: [
           Tooltip(
-            message: 'Opened'.tr(),
+            message: 'Opened'.tr(context: context),
             child: InkWell(
               onTap: onOpenedPressed,
               child: Row(
@@ -54,7 +53,7 @@ class _LawsuitesTabHeader extends StatelessWidget {
           ),
           const Spacer(),
           Tooltip(
-            message: 'Requires Attention'.tr(),
+            message: 'Requires Attention'.tr(context: context),
             child: InkWell(
               onTap: onAttentionPressed,
               child: Row(
@@ -69,7 +68,7 @@ class _LawsuitesTabHeader extends StatelessWidget {
           ),
           const Spacer(),
           Tooltip(
-            message: 'Waiting'.tr(),
+            message: 'Waiting'.tr(context: context),
             child: InkWell(
               onTap: onWaitingPressed,
               child: Row(
@@ -84,7 +83,7 @@ class _LawsuitesTabHeader extends StatelessWidget {
           ),
           const Spacer(),
           Tooltip(
-            message: 'Closed'.tr(),
+            message: 'Closed'.tr(context: context),
             child: InkWell(
               onTap: onClosedPressed,
               child: Row(
@@ -100,7 +99,7 @@ class _LawsuitesTabHeader extends StatelessWidget {
           const Spacer(),
           PopupMenuButton(
             icon: AppIcons.add,
-            tooltip: 'Associate Lawsuite'.tr(),
+            tooltip: 'Associate Lawsuite'.tr(context: context),
             onSelected: (val) {
               if (val == 0) {
                 onAddNewLawsuite?.call();
@@ -114,7 +113,7 @@ class _LawsuitesTabHeader extends StatelessWidget {
                 child: Row(
                   children: [
                     AppIcons.addLawsuite,
-                    Text('Associate New Lawsuite'.tr()),
+                    Text('Associate New Lawsuite'.tr(context: context)),
                   ],
                 ),
               ),
@@ -123,7 +122,7 @@ class _LawsuitesTabHeader extends StatelessWidget {
                 child: Row(
                   children: [
                     AppIcons.lawsuiteSearch,
-                    Text('Associate Existing Lawsuite'.tr()),
+                    Text('Associate Existing Lawsuite'.tr(context: context)),
                   ],
                 ),
               ),

@@ -8,6 +8,7 @@ class InformationHeader extends StatelessWidget {
   final Widget icon;
   final Widget? child;
   final String? title;
+  final Widget? titleWidget;
   final Widget? onRight;
   final void Function()? onEdit;
   final void Function()? onSave;
@@ -23,19 +24,29 @@ class InformationHeader extends StatelessWidget {
     this.onSave,
     this.onDelete,
     this.title,
+    this.titleWidget,
     this.onRight,
   });
 
   @override
   Widget build(BuildContext context) {
+    final titleStyle = Theme.of(context).textTheme.titleLarge?.copyWith(
+          color: Colors.grey,
+          fontStyle: FontStyle.italic,
+        );
+
     return TitledCard(
       title: Row(
         children: [
-          if (title != null)
-            Text(title!,
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    color: Colors.grey, fontStyle: FontStyle.italic)),
-          const Spacer(),
+          Expanded(
+            child: DefaultTextStyle(
+              style: titleStyle ?? const TextStyle(),
+              maxLines: 1,
+              softWrap: false,
+              overflow: TextOverflow.fade,
+              child: titleWidget ?? Text(title ?? ''),
+            ),
+          ),
           if (onRight != null) onRight!,
           if (editMode)
             IconButton(

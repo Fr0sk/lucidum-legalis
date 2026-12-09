@@ -58,7 +58,7 @@ class SidebarClientListTile extends StatelessWidget {
                   return Row(
                     children: [
                       Tooltip(
-                        message: 'Opened'.tr(),
+                        message: 'Opened'.tr(context: context),
                         child: opened > 0
                             ? AppIcons.lawsuiteOpened
                             : AppIcons.lawsuiteOpenedDisabled,
@@ -67,7 +67,7 @@ class SidebarClientListTile extends StatelessWidget {
                           style: Theme.of(context).textTheme.bodySmall),
                       const Spacer(),
                       Tooltip(
-                        message: 'Requires Attention'.tr(),
+                        message: 'Requires Attention'.tr(context: context),
                         child: attention > 0
                             ? AppIcons.lawsuiteAttention
                             : AppIcons.lawsuiteAttentionDisabled,
@@ -76,7 +76,7 @@ class SidebarClientListTile extends StatelessWidget {
                           style: Theme.of(context).textTheme.bodySmall),
                       const Spacer(),
                       Tooltip(
-                        message: 'Waiting'.tr(),
+                        message: 'Waiting'.tr(context: context),
                         child: waiting > 0
                             ? AppIcons.lawsuiteWaiting
                             : AppIcons.lawsuiteWaitingDisabled,
@@ -85,7 +85,7 @@ class SidebarClientListTile extends StatelessWidget {
                           style: Theme.of(context).textTheme.bodySmall),
                       const Spacer(),
                       Tooltip(
-                        message: 'Closed'.tr(),
+                        message: 'Closed'.tr(context: context),
                         child: closed > 0
                             ? AppIcons.lawsuiteClosed
                             : AppIcons.lawsuiteClosedDisabled,

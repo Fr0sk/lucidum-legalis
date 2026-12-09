@@ -6,7 +6,6 @@ class _IdentificationCard extends StatelessWidget {
   final List<_AgainstController> againstControllers;
 
   const _IdentificationCard({
-    super.key,
     required this.lawsuiteId,
     required this.againstControllers,
     this.editMode = false,
@@ -17,7 +16,7 @@ class _IdentificationCard extends StatelessWidget {
     return TitledCard(
       title: Row(
         children: [
-          Text('Against Identification'.tr(),
+          Text('Against Identification'.tr(context: context),
               style: Theme.of(context).textTheme.titleLarge),
           const Spacer(),
           if (editMode)
@@ -29,7 +28,7 @@ class _IdentificationCard extends StatelessWidget {
                   ),
                 );
               },
-              child: Text('Add against field'.tr()),
+              child: Text('Add against field'.tr(context: context)),
             ),
         ],
       ),
@@ -61,20 +60,20 @@ class _IdentificationCard extends StatelessWidget {
                   FlexibleTextField(
                     controller: controller.against,
                     readOnly: !editMode,
-                    labelText: 'Against'.tr(),
+                    labelText: 'Against'.tr(context: context),
                     flex: 2,
                   ),
                   FlexibleTextField(
                     controller: controller.address,
                     readOnly: !editMode,
-                    labelText: 'Address'.tr(),
+                    labelText: 'Address'.tr(context: context),
                     flex: 2,
                   ),
                   DynamicTextField(
                     controller: controller.vat,
                     readOnly: !editMode,
-                    label: 'Tax Number'.tr(),
-                    deleteTooltip: 'Remove this field'.tr(),
+                    label: 'Tax Number'.tr(context: context),
+                    deleteTooltip: 'Remove this field'.tr(context: context),
                     onDelete: () async {
                       await userDatabase.lawsuiteDao
                           .deleteAgainstById(controller.id);
@@ -89,7 +88,7 @@ class _IdentificationCard extends StatelessWidget {
             if (children.isEmpty) {
               children.add(
                 Text(
-                  'No opposing party'.tr(),
+                  'No opposing party'.tr(context: context),
                   style: Theme.of(context)
                       .textTheme
                       .bodySmall

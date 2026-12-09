@@ -39,15 +39,15 @@ class TabBodyLawsuite extends TabBodyBase<Lawsuite> {
           headers: [
             ButtonGroupItem(
               icon: AppIcons.information,
-              label: Text('Information'.tr()),
+              label: Text('Information'.tr(context: context)),
             ),
             ButtonGroupItem(
               icon: AppIcons.client,
-              label: Text('Clients'.tr()),
+              label: Text('Clients'.tr(context: context)),
             ),
             ButtonGroupItem(
               icon: AppIcons.files,
-              label: Text('Files'.tr()),
+              label: Text('Files'.tr(context: context)),
             ),
           ],
           bodies: [

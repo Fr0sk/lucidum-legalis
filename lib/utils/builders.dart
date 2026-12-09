@@ -16,7 +16,7 @@ class SnackbarBuilder {
       ),
       action: SnackBarAction(
         onPressed: () {},
-        label: 'X'.tr(),
+        label: 'X'.tr(context: context),
       ),
     ));
   }

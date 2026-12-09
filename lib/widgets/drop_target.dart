@@ -45,7 +45,7 @@ class _AnimatedDropTargetState extends State<AnimatedDropTarget> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     const Icon(Mdi.cloudUpload),
-                    Text('Drop Files Here'.tr(),
+                    Text('Drop Files Here'.tr(context: context),
                         style: Theme.of(context).textTheme.titleLarge),
                   ],
                 ),

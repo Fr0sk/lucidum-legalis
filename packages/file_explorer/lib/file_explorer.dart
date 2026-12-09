@@ -130,7 +130,6 @@ class _FileExplorerEntry extends StatelessWidget {
   final bool checked;
 
   const _FileExplorerEntry({
-    super.key,
     required this.label,
     this.onPressed,
     this.icon,

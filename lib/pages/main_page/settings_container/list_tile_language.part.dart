@@ -1,12 +1,12 @@
 part of 'settings_container.dart';
 
 class _ListTileLanguage extends StatelessWidget {
-  const _ListTileLanguage({super.key});
+  const _ListTileLanguage();
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      title: Text('Language'.tr()),
+      title: Text('Language'.tr(context: context)),
       subtitle: DropdownButton<Locale>(
         value: context.locale,
         items: const [

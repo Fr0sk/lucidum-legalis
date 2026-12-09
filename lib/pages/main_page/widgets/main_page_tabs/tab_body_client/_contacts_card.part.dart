@@ -6,7 +6,6 @@ class _ContactsCard extends StatelessWidget {
   final List<DynamicTextFieldController<ContactType>> contactsControllers;
 
   const _ContactsCard({
-    super.key,
     required this.clientId,
     required this.editMode,
     required this.contactsControllers,
@@ -17,7 +16,7 @@ class _ContactsCard extends StatelessWidget {
     return TitledCard(
       title: Row(
         children: [
-          Text('Contacts'.tr(), style: Theme.of(context).textTheme.titleLarge),
+          Text('Contacts'.tr(context: context), style: Theme.of(context).textTheme.titleLarge),
           const Spacer(),
           if (editMode)
             PopupMenuButton<ContactType>(
@@ -32,19 +31,19 @@ class _ContactsCard extends StatelessWidget {
               itemBuilder: (context) => [
                 PopupMenuItem(
                   value: ContactType.phone,
-                  child: Text('Phone'.tr()),
+                  child: Text('Phone'.tr(context: context)),
                 ),
                 PopupMenuItem(
                   value: ContactType.mobile,
-                  child: Text('Mobile'.tr()),
+                  child: Text('Mobile'.tr(context: context)),
                 ),
                 PopupMenuItem(
                   value: ContactType.email,
-                  child: Text('Email'.tr()),
+                  child: Text('Email'.tr(context: context)),
                 ),
               ],
               child: Text(
-                'Add contact'.tr(),
+                'Add contact'.tr(context: context),
                 style: TextStyle(color: Theme.of(context).primaryColor),
               ),
             ),
@@ -76,13 +75,13 @@ class _ContactsCard extends StatelessWidget {
             String label;
             switch (controller.custom) {
               case ContactType.phone:
-                label = 'Phone'.tr();
+                label = 'Phone'.tr(context: context);
                 break;
               case ContactType.mobile:
-                label = 'Mobile'.tr();
+                label = 'Mobile'.tr(context: context);
                 break;
               case ContactType.email:
-                label = 'Email'.tr();
+                label = 'Email'.tr(context: context);
                 break;
               default:
                 label = '';
@@ -93,7 +92,7 @@ class _ContactsCard extends StatelessWidget {
                 controller: controller,
                 readOnly: !editMode,
                 label: label,
-                deleteTooltip: 'Remove this field'.tr(),
+                deleteTooltip: 'Remove this field'.tr(context: context),
                 onDelete: () async {
                   await userDatabase.clientDao.deleteContactById(controller.id);
                   contactsControllers.removeWhere((c) => c.id == controller.id);
@@ -105,7 +104,7 @@ class _ContactsCard extends StatelessWidget {
           if (children.isEmpty) {
             children.add(
               Text(
-                'No contacts'.tr(),
+                'No contacts'.tr(context: context),
                 style: Theme.of(context)
                     .textTheme
                     .bodySmall

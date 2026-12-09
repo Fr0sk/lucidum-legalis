@@ -8,8 +8,7 @@ class _AddressCard extends StatelessWidget {
   final bool readOnly;
 
   const _AddressCard(
-      {super.key,
-      required this.streetController,
+      {required this.streetController,
       required this.zipCodeController,
       required this.cityController,
       required this.readOnly,
@@ -19,7 +18,7 @@ class _AddressCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return TitledCard(
       titleText:
-          type == ClientType.company ? 'Headquarters'.tr() : 'Address'.tr(),
+          type == ClientType.company ? 'Headquarters'.tr(context: context) : 'Address'.tr(context: context),
       child: Column(
         children: [
           Row(
@@ -27,7 +26,7 @@ class _AddressCard extends StatelessWidget {
               FlexibleTextField(
                 controller: streetController,
                 readOnly: readOnly,
-                labelText: 'Street'.tr(),
+                labelText: 'Street'.tr(context: context),
               ),
             ],
           ),
@@ -36,12 +35,12 @@ class _AddressCard extends StatelessWidget {
               FlexibleTextField(
                 controller: zipCodeController,
                 readOnly: readOnly,
-                labelText: 'Zip Code'.tr(),
+                labelText: 'Zip Code'.tr(context: context),
               ),
               FlexibleTextField(
                 controller: cityController,
                 readOnly: readOnly,
-                labelText: 'City'.tr(),
+                labelText: 'City'.tr(context: context),
               ),
             ],
           )
@@ -56,22 +55,22 @@ class _AddressCard extends StatelessWidget {
           FlexibleTextField(
             controller: streetController,
             readOnly: readOnly,
-            labelText: 'Street'.tr(),
+            labelText: 'Street'.tr(context: context),
           ),
           FlexibleTextField(
             controller: zipCodeController,
             readOnly: readOnly,
-            labelText: 'Zip Code'.tr(),
+            labelText: 'Zip Code'.tr(context: context),
           ),
           FlexibleTextField(
             controller: cityController,
             readOnly: readOnly,
-            labelText: 'City'.tr(),
+            labelText: 'City'.tr(context: context),
           ),
           FlexibleTextField(
             controller: countyController,
             readOnly: readOnly,
-            labelText: 'County'.tr(),
+            labelText: 'County'.tr(context: context),
           ),
         ],
       ),
@@ -82,12 +81,12 @@ class _AddressCard extends StatelessWidget {
               FlexibleTextField(
                 controller: streetController,
                 readOnly: readOnly,
-                labelText: 'Street'.tr(),
+                labelText: 'Street'.tr(context: context),
               ),
               FlexibleTextField(
                 controller: zipCodeController,
                 readOnly: readOnly,
-                labelText: 'Zip Code'.tr(),
+                labelText: 'Zip Code'.tr(context: context),
               ),
             ],
           ),
@@ -96,12 +95,12 @@ class _AddressCard extends StatelessWidget {
               FlexibleTextField(
                 controller: cityController,
                 readOnly: readOnly,
-                labelText: 'City'.tr(),
+                labelText: 'City'.tr(context: context),
               ),
               FlexibleTextField(
                 controller: countyController,
                 readOnly: readOnly,
-                labelText: 'County'.tr(),
+                labelText: 'County'.tr(context: context),
               ),
             ],
           )

@@ -5,7 +5,6 @@ class _StateMenu extends StatelessWidget {
   final void Function(LawsuiteState newState)? onChanged;
 
   const _StateMenu({
-    super.key,
     required this.state,
     this.onChanged,
   });
@@ -27,7 +26,7 @@ class _StateMenu extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(0, 0, 0, 15),
-              child: Text('State'.tr(),
+              child: Text('State'.tr(context: context),
                   style: Theme.of(context).textTheme.bodySmall),
             ),
             Padding(
@@ -47,7 +46,7 @@ class _StateMenu extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(0, 8, 8, 8),
                       child: Text(
-                        'Opened'.tr(),
+                        'Opened'.tr(context: context),
                       ),
                     ),
                   ),
@@ -56,7 +55,7 @@ class _StateMenu extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(0, 8, 8, 8),
                       child: Text(
-                        'Closed'.tr(),
+                        'Closed'.tr(context: context),
                       ),
                     ),
                   ),
@@ -65,7 +64,7 @@ class _StateMenu extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(0, 8, 8, 8),
                       child: Text(
-                        'Waiting'.tr(),
+                        'Waiting'.tr(context: context),
                       ),
                     ),
                   ),
@@ -74,7 +73,7 @@ class _StateMenu extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(0, 8, 8, 8),
                       child: Text(
-                        'Requires Attention'.tr(),
+                        'Requires Attention'.tr(context: context),
                       ),
                     ),
                   ),

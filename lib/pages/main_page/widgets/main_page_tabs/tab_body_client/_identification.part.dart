@@ -8,8 +8,7 @@ class _Identification extends StatelessWidget {
   final bool readOnly;
 
   const _Identification(
-      {super.key,
-      required this.idNumberController,
+      {required this.idNumberController,
       required this.taxNumberController,
       required this.civilStatusController,
       required this.readOnly,
@@ -18,7 +17,7 @@ class _Identification extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TitledCard(
-      titleText: 'Identification'.tr(),
+      titleText: 'Identification'.tr(context: context),
       child: type == ClientType.person
           ? Row(
               children: [
@@ -26,18 +25,18 @@ class _Identification extends StatelessWidget {
                   FlexibleTextField(
                     controller: idNumberController,
                     readOnly: readOnly,
-                    labelText: 'ID Number'.tr(),
+                    labelText: 'ID Number'.tr(context: context),
                   ),
                 FlexibleTextField(
                   controller: taxNumberController,
                   readOnly: readOnly,
-                  labelText: 'Tax Number'.tr(),
+                  labelText: 'Tax Number'.tr(context: context),
                   numberOnly: true,
                 ),
                 FlexibleTextField(
                   controller: civilStatusController,
                   readOnly: readOnly,
-                  labelText: 'Civil Status'.tr(),
+                  labelText: 'Civil Status'.tr(context: context),
                 ),
               ],
             )
@@ -46,7 +45,7 @@ class _Identification extends StatelessWidget {
                 FlexibleTextField(
                   controller: taxNumberController,
                   readOnly: readOnly,
-                  labelText: 'Tax Number Company'.tr(),
+                  labelText: 'Tax Number Company'.tr(context: context),
                   numberOnly: true,
                 ),
               ],

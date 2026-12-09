@@ -19,20 +19,20 @@ class UnlockDbDialog {
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Text(
-              'Database Locked'.tr(),
+              'Database Locked'.tr(context: context),
               style: Theme.of(context).textTheme.titleLarge,
             ),
           ),
           Padding(
             padding: const EdgeInsets.all(8.0),
-            child: Text('Enter the password to unlock the database:'.tr()),
+            child: Text('Enter the password to unlock the database:'.tr(context: context)),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
             child: PasswordFormField(
               autofocus: true,
               controller: controller,
-              decoration: InputDecoration(labelText: 'Password'.tr()),
+              decoration: InputDecoration(labelText: 'Password'.tr(context: context)),
               onFieldSubmitted: (value) {
                 result = value;
                 dialog.dismiss();
@@ -41,9 +41,9 @@ class UnlockDbDialog {
           )
         ],
       ),
-      btnCancelText: 'Leave'.tr(),
+      btnCancelText: 'Leave'.tr(context: context),
       btnCancelOnPress: () => result = null,
-      btnOkText: 'Unlock'.tr(),
+      btnOkText: 'Unlock'.tr(context: context),
       btnOkOnPress: () => result = controller.text,
     );
 

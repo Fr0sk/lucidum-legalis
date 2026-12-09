@@ -1,12 +1,12 @@
 part of 'settings_container.dart';
 
 class _ListTileApplication extends StatelessWidget {
-  const _ListTileApplication({super.key});
+  const _ListTileApplication();
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      title: Text('Application'.tr()),
+      title: Text('Application'.tr(context: context)),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -20,7 +20,7 @@ class _ListTileApplication extends StatelessWidget {
                   builder: (_, saveOpenTabs, child) => SizedBox(
                     width: 400,
                     child: CheckboxListTile(
-                        title: Text('Save tabs on exit'.tr()),
+                        title: Text('Save tabs on exit'.tr(context: context)),
                         //controlAffinity: ListTileControlAffinity.leading,
                         value: saveOpenTabs,
                         onChanged: (enabled) =>

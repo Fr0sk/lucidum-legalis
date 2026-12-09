@@ -10,7 +10,6 @@ class _LawsuitesRow extends StatelessWidget {
   final void Function()? onDeletePressed;
 
   const _LawsuitesRow({
-    super.key,
     required this.id,
     required this.name,
     required this.processNumber,
@@ -67,7 +66,7 @@ class _LawsuitesRow extends StatelessWidget {
                     if (onDeletePressed != null)
                       Tooltip(
                         waitDuration: App.tooltipWait,
-                        message: 'Remove Association'.tr(),
+                        message: 'Remove Association'.tr(context: context),
                         child: TextButton(
                           onPressed: onDeletePressed,
                           child: AppIcons.lawsuiteRemoveAssociation,

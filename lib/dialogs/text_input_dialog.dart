@@ -46,9 +46,9 @@ class TextInputDialog {
           )
         ],
       ),
-      btnCancelText: 'Cancel'.tr(),
+      btnCancelText: 'Cancel'.tr(context: context),
       btnCancelOnPress: () => result = null,
-      btnOkText: 'Confirm'.tr(),
+      btnOkText: 'Confirm'.tr(context: context),
       btnOkOnPress: () => result = controller.text,
     );
 

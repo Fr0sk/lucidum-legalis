@@ -13,7 +13,7 @@ class _ClientInformationTab extends StatelessWidget {
   final _contactsControllers = <DynamicTextFieldController<ContactType>>[];
   final _nameTextFieldFocusNode = FocusNode();
 
-  _ClientInformationTab({super.key, required this.tabState});
+  _ClientInformationTab({required this.tabState});
 
   Future<void> _onSave() async {
     final client = tabState.dataNotifier.value;
@@ -53,10 +53,10 @@ class _ClientInformationTab extends StatelessWidget {
     if (client != null) {
       final result = await YesNoDialog.show(
           context: context,
-          title: 'Delete {}?'.tr(args: [client.name]),
+          title: 'Delete {}?'.tr(context: context, args: [client.name]),
           description:
               'This action will also delete all the files associated with this client.'
-                  .tr());
+                  .tr(context: context));
       if (result) {
         api.closeTab(tabState: tabState);
         api.deleteClient(client);
@@ -107,7 +107,7 @@ class _ClientInformationTab extends StatelessWidget {
               child: Column(
                 children: [
                   InformationHeader(
-                    title: 'Client'.tr(),
+                    title: 'Client'.tr(context: context),
                     editMode: state.edit,
                     icon: IconUtils.clientIcon(client.type),
                     onEdit: state.toggleEdit,
@@ -118,7 +118,7 @@ class _ClientInformationTab extends StatelessWidget {
                         FlexibleTextField(
                           controller: _nameController,
                           readOnly: !state.edit,
-                          decoration: InputDecoration(labelText: 'Name'.tr()),
+                          decoration: InputDecoration(labelText: 'Name'.tr(context: context)),
                           focusNode: _nameTextFieldFocusNode,
                         ),
                         _TypeMenu(
@@ -152,7 +152,7 @@ class _ClientInformationTab extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.all(8.0),
                         child: Text(
-                          'Created at {}'.tr(
+                          'Created at {}'.tr(context: context, 
                             args: [
                               DateFormat('dd-MM-yyyy').format(client.createdAt),
                             ],

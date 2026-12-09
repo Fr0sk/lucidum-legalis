@@ -5,7 +5,7 @@ class _LawsuitesTab extends StatefulWidget {
   final List<Lawsuite> lawsuites;
 
   const _LawsuitesTab(
-      {super.key, this.lawsuites = const [], required this.clientId});
+      {this.lawsuites = const [], required this.clientId});
 
   @override
   State<_LawsuitesTab> createState() => _LawsuitesTabState();
@@ -25,7 +25,7 @@ class _LawsuitesTabState extends State<_LawsuitesTab> {
 
   void onAssociateLawsuite() {
     api.omniboxController.show(
-        hint: 'Choose Lawsuite to Associate'.tr(),
+        hint: 'Choose Lawsuite to Associate'.tr(context: context),
         allowClients: false,
         allowLawsuits: false,
         allowFiles: false,
@@ -72,9 +72,9 @@ class _LawsuitesTabState extends State<_LawsuitesTab> {
         ),
         _LawsuitesRow(
           id: 'No.',
-          name: 'Name'.tr(),
-          processNumber: 'Process Number'.tr(),
-          createdAt: 'Created At'.tr(),
+          name: 'Name'.tr(context: context),
+          processNumber: 'Process Number'.tr(context: context),
+          createdAt: 'Created At'.tr(context: context),
         ),
         const Divider(),
         Expanded(

@@ -2,7 +2,7 @@ part of 'notifications_container.dart';
 
 class _ReminderEditView extends StatelessWidget {
   final Alert reminder;
-  const _ReminderEditView({super.key, required this.reminder});
+  const _ReminderEditView({required this.reminder});
 
   @override
   Widget build(BuildContext context) {
@@ -17,12 +17,12 @@ class _ReminderEditView extends StatelessWidget {
           child: Column(
             children: [
               FlexibleTextField(
-                labelText: 'Title'.tr(),
+                labelText: 'Title'.tr(context: context),
                 controller: titleController,
                 autofocus: true,
               ),
               FlexibleTextField(
-                labelText: 'Description'.tr(),
+                labelText: 'Description'.tr(context: context),
                 controller: descriptionController,
                 maxLines: 5,
               ),
@@ -40,14 +40,14 @@ class _ReminderEditView extends StatelessWidget {
                         valueListenable: appAlerts.refresh,
                         builder: (context, _, child) {
                           final diff = date.difference(DateTime.now());
-                          var remainingText = 'Overdue!'.tr();
+                          var remainingText = 'Overdue!'.tr(context: context);
 
                           if (diff.inDays > 0) {
                             remainingText =
-                                '{} days'.tr(args: [diff.inDays.toString()]);
+                                '{} days'.tr(context: context, args: [diff.inDays.toString()]);
                           } else if (diff.inHours > 0) {
                             remainingText =
-                                '{} hours'.tr(args: [diff.inHours.toString()]);
+                                '{} hours'.tr(context: context, args: [diff.inHours.toString()]);
                           }
                           return Text(remainingText);
                         },
@@ -61,7 +61,7 @@ class _ReminderEditView extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Text(
-                      'Set deadline'.tr(),
+                      'Set deadline'.tr(context: context),
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                   ),
@@ -73,12 +73,12 @@ class _ReminderEditView extends StatelessWidget {
                   TextButton(
                     onPressed: () => emitDate.value =
                         emitDate.value.add(const Duration(days: 1)),
-                    child: Text('{} days'.tr(args: ['+1'])),
+                    child: Text('{} days'.tr(context: context, args: ['+1'])),
                   ),
                   TextButton(
                     onPressed: () => emitDate.value =
                         emitDate.value.add(const Duration(days: -1)),
-                    child: Text('{} days'.tr(args: ['-1'])),
+                    child: Text('{} days'.tr(context: context, args: ['-1'])),
                   ),
                 ],
               ),
@@ -88,12 +88,12 @@ class _ReminderEditView extends StatelessWidget {
                   TextButton(
                     onPressed: () => emitDate.value =
                         emitDate.value.add(const Duration(days: 5)),
-                    child: Text('{} days'.tr(args: ['+5'])),
+                    child: Text('{} days'.tr(context: context, args: ['+5'])),
                   ),
                   TextButton(
                     onPressed: () => emitDate.value =
                         emitDate.value.add(const Duration(days: -5)),
-                    child: Text('{} days'.tr(args: ['-5'])),
+                    child: Text('{} days'.tr(context: context, args: ['-5'])),
                   ),
                 ],
               ),
@@ -103,12 +103,12 @@ class _ReminderEditView extends StatelessWidget {
                   TextButton(
                     onPressed: () => emitDate.value =
                         emitDate.value.add(const Duration(days: 10)),
-                    child: Text('{} days'.tr(args: ['+10'])),
+                    child: Text('{} days'.tr(context: context, args: ['+10'])),
                   ),
                   TextButton(
                     onPressed: () => emitDate.value =
                         emitDate.value.add(const Duration(days: -10)),
-                    child: Text('{} days'.tr(args: ['-10'])),
+                    child: Text('{} days'.tr(context: context, args: ['-10'])),
                   ),
                 ],
               ),
@@ -123,7 +123,7 @@ class _ReminderEditView extends StatelessWidget {
                     emitDate.value = newDate.endDay;
                   }
                 },
-                child: Text('Pick date'.tr()),
+                child: Text('Pick date'.tr(context: context)),
               ),
               const Divider(),
               Row(
@@ -145,7 +145,7 @@ class _ReminderEditView extends StatelessWidget {
                     style:
                         ElevatedButton.styleFrom(backgroundColor: Colors.green),
                     child: Text(
-                      'Save'.tr(),
+                      'Save'.tr(context: context),
                     ),
                   ),
                   ElevatedButton(
@@ -157,7 +157,7 @@ class _ReminderEditView extends StatelessWidget {
                     child: Row(
                       children: [
                         Text(
-                          'Delete'.tr(),
+                          'Delete'.tr(context: context),
                         ),
                       ],
                     ),

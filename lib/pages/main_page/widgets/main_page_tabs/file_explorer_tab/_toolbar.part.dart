@@ -10,7 +10,6 @@ class _Toolbar extends StatelessWidget {
   final void Function()? onDelete;
 
   const _Toolbar({
-    super.key,
     required this.controller,
     this.onCreateFolder,
     this.onCopy,
@@ -28,7 +27,7 @@ class _Toolbar extends StatelessWidget {
           ValueListenableBuilder(
             valueListenable: controller,
             builder: (_, __, ___) => Tooltip(
-              message: 'Back'.tr(),
+              message: 'Back'.tr(context: context),
               child: IconButton(
                 onPressed: controller.canGoBack() ? controller.back : null,
                 icon: AppIcons.back,
@@ -37,23 +36,23 @@ class _Toolbar extends StatelessWidget {
           ),
           const SizedBox(height: 20, child: VerticalDivider()), // Separator
           Tooltip(
-            message: 'Open folder in explorer'.tr(),
+            message: 'Open folder in explorer'.tr(context: context),
             child: IconButton(
                 onPressed: () => launchUrlString(controller.directory.path),
                 icon: AppIcons.folderOpenColored),
           ),
           Tooltip(
-            message: 'Add new folder'.tr(),
+            message: 'Add new folder'.tr(context: context),
             child: IconButton(
                 onPressed: onCreateFolder, icon: AppIcons.folderAddColored),
           ),
           Tooltip(
-            message: 'Upload files'.tr(),
+            message: 'Upload files'.tr(context: context),
             child:
                 IconButton(onPressed: onFileUpload, icon: AppIcons.fileUpload),
           ),
           /*PopupMenuButton(
-            tooltip: 'Add new file'.tr(),
+            tooltip: 'Add new file'.tr(context: context),
             child: AppIcons.fileAdd,
             onSelected: (selected) {
               // TODO handle selected
@@ -85,7 +84,7 @@ class _Toolbar extends StatelessWidget {
           ),*/
           const SizedBox(height: 20, child: VerticalDivider()), // Separator
           Tooltip(
-            message: 'Copy'.tr(),
+            message: 'Copy'.tr(context: context),
             child: ValueListenableBuilder<List<FileSystemEntity>>(
               valueListenable: controller.selected,
               builder: (_, selected, __) => IconButton(
@@ -96,7 +95,7 @@ class _Toolbar extends StatelessWidget {
             ),
           ),
           Tooltip(
-            message: 'Cut'.tr(),
+            message: 'Cut'.tr(context: context),
             child: ValueListenableBuilder<List<FileSystemEntity>>(
               valueListenable: controller.selected,
               builder: (_, selected, __) => IconButton(
@@ -107,7 +106,7 @@ class _Toolbar extends StatelessWidget {
             ),
           ),
           Tooltip(
-            message: 'Paste'.tr(),
+            message: 'Paste'.tr(context: context),
             child: ValueListenableBuilder<List<FileSystemEntity>>(
               valueListenable: api.selectedFiles,
               builder: (_, selected, __) => IconButton(
@@ -118,7 +117,7 @@ class _Toolbar extends StatelessWidget {
             ),
           ),
           Tooltip(
-            message: 'Delete'.tr(),
+            message: 'Delete'.tr(context: context),
             child: ValueListenableBuilder<List<FileSystemEntity>>(
               valueListenable: controller.selected,
               builder: (_, selected, __) => IconButton(

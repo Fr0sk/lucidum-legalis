@@ -8,7 +8,6 @@ class _ClientRow extends StatelessWidget {
   final void Function()? onDeletePressed;
 
   const _ClientRow({
-    super.key,
     required this.name,
     required this.createdAt,
     this.icon,
@@ -51,7 +50,7 @@ class _ClientRow extends StatelessWidget {
                     if (onDeletePressed != null)
                       Tooltip(
                         waitDuration: App.tooltipWait,
-                        message: 'Remove Association'.tr(),
+                        message: 'Remove Association'.tr(context: context),
                         child: TextButton(
                           onPressed: onDeletePressed,
                           child: AppIcons.lawsuiteRemoveAssociation,

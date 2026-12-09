@@ -2,7 +2,7 @@ part of 'notifications_container.dart';
 
 class _ReminderListTile extends StatelessWidget {
   final Alert reminder;
-  const _ReminderListTile({super.key, required this.reminder});
+  const _ReminderListTile({required this.reminder});
 
   @override
   Widget build(BuildContext context) {
@@ -64,14 +64,14 @@ class _ReminderListTile extends StatelessWidget {
                 valueListenable: appAlerts.refresh,
                 builder: (context, date, child) {
                   final diff = reminder.emitAt.difference(DateTime.now());
-                  var remainingText = 'Overdue!'.tr();
+                  var remainingText = 'Overdue!'.tr(context: context);
 
                   if (diff.inDays > 0) {
                     remainingText =
-                        '{} days'.tr(args: [diff.inDays.toString()]);
+                        '{} days'.tr(context: context, args: [diff.inDays.toString()]);
                   } else if (diff.inHours > 0) {
                     remainingText =
-                        '{} hours'.tr(args: [diff.inHours.toString()]);
+                        '{} hours'.tr(context: context, args: [diff.inHours.toString()]);
                   }
                   return Text(remainingText);
                 },

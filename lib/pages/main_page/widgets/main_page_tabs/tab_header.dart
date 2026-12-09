@@ -48,7 +48,7 @@ class TabHeader extends StatelessWidget {
             );
           } else {
             return _TabHeaderButton(
-              text: 'Loading'.tr(),
+              text: 'Loading'.tr(context: context),
               icon: AppIcons.loading,
               isActive: tabState == api.tabHistory.last,
               onClosed: () => api.closeTab(tabState: tabState),
@@ -67,7 +67,6 @@ class _TabHeaderButton extends StatelessWidget {
   final Function()? onClosed;
 
   const _TabHeaderButton({
-    super.key,
     required this.text,
     required this.icon,
     this.onPressed,

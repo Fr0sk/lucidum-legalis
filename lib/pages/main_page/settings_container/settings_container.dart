@@ -39,7 +39,7 @@ class SettingsContainer extends StatelessWidget {
             SizedBox(
               width: width,
               child: TitledCard(
-                titleText: 'Settings'.tr(),
+                titleText: 'Settings'.tr(context: context),
                 child: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: SingleChildScrollView(

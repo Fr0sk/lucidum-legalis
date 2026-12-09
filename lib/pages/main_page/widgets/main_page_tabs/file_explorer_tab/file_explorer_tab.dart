@@ -33,7 +33,7 @@ class FileExplorerTab extends StatelessWidget {
       BuildContext context, FileSystemEntity entity) async {
     var result = await TextInputDialog.show(
       context: context,
-      title: 'Change Name'.tr(),
+      title: 'Change Name'.tr(context: context),
       labelText: 'New name',
       defaultText: p.basename(entity.path),
     );
@@ -55,9 +55,9 @@ class FileExplorerTab extends StatelessWidget {
       }
       confirm = await YesNoDialog.show(
         context: context,
-        title: 'Delete {}?'.tr(args: [p.basename(entity.path)]),
+        title: 'Delete {}?'.tr(context: context, args: [p.basename(entity.path)]),
         description:
-            'Are you sure you want to permanently delete this file?'.tr(),
+            'Are you sure you want to permanently delete this file?'.tr(context: context),
       );
     } else if (await Directory(entity.path).exists()) {
       if (!context.mounted) {
@@ -65,9 +65,9 @@ class FileExplorerTab extends StatelessWidget {
       }
       confirm = await YesNoDialog.show(
         context: context,
-        title: 'Delete {}?'.tr(args: [p.basename(entity.path)]),
+        title: 'Delete {}?'.tr(context: context, args: [p.basename(entity.path)]),
         description:
-            'Are you sure you want to permanently delete this folder?'.tr(),
+            'Are you sure you want to permanently delete this folder?'.tr(context: context),
       );
     }
 
@@ -77,13 +77,13 @@ class FileExplorerTab extends StatelessWidget {
   }
 
   Future<void> createFolder(BuildContext context) async {
-    var dir = Directory(p.join(_controller.directory.path, 'New Folder'.tr()));
+    final folderName = 'New Folder'.tr(context: context);
+    var dir = Directory(p.join(_controller.directory.path, folderName));
     var i = 0;
 
     while (await dir.exists()) {
       i++;
-      dir =
-          Directory(p.join(_controller.directory.path, 'New Folder ($i)'.tr()));
+      dir = Directory(p.join(_controller.directory.path, '$folderName ($i)'));
     }
 
     await dir.create(recursive: true);
@@ -113,10 +113,10 @@ class FileExplorerTab extends StatelessWidget {
     final confirm = await YesNoDialog.show(
       context: context,
       title:
-          'Delete {} Files?'.tr(args: [_controller.selected.length.toString()]),
+          'Delete {} Files?'.tr(context: context, args: [_controller.selected.length.toString()]),
       description: 'Are you sure you want to permanently '
               'delete selected files and folders?'
-          .tr(),
+          .tr(context: context),
     );
 
     if (!confirm) {
@@ -197,7 +197,7 @@ class FileExplorerTab extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'This folder is empty'.tr(),
+                          'This folder is empty'.tr(context: context),
                           style: const TextStyle(fontStyle: FontStyle.italic),
                         ),
                       ],

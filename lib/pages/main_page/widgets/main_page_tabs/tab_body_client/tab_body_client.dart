@@ -46,15 +46,15 @@ class TabBodyClient extends TabBodyBase<Client> {
           headers: [
             ButtonGroupItem(
               icon: AppIcons.information,
-              label: Text('Information'.tr()),
+              label: Text('Information'.tr(context: context)),
             ),
             ButtonGroupItem(
               icon: AppIcons.lawsuit,
-              label: Text('Lawsuites'.tr()),
+              label: Text('Lawsuites'.tr(context: context)),
             ),
             ButtonGroupItem(
               icon: AppIcons.files,
-              label: Text('Files'.tr()),
+              label: Text('Files'.tr(context: context)),
             ),
           ],
           bodies: [

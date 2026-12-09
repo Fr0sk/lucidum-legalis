@@ -40,7 +40,7 @@ class OmniboxListTileClientFile extends OmniboxListTileBase {
         trailing: SizedBox(
           height: double.infinity,
           child: Tooltip(
-            message: 'Open client'.tr(),
+            message: 'Open client'.tr(context: context),
             child: OutlinedButton(
                 onPressed: onOpenClient,
                 child: IconUtils.clientIcon(client.type)),

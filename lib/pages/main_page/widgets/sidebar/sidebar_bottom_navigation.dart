@@ -49,9 +49,9 @@ class _SidebarBottomNavigationState extends State<SidebarBottomNavigation> {
         BottomNavigationBar(
           items: [
             BottomNavigationBarItem(
-                icon: constants.AppIcons.client, label: 'Clients'.tr()),
+                icon: constants.AppIcons.client, label: 'Clients'.tr(context: context)),
             BottomNavigationBarItem(
-                icon: constants.AppIcons.lawsuit, label: 'Lawsuites'.tr())
+                icon: constants.AppIcons.lawsuit, label: 'Lawsuites'.tr(context: context))
           ],
           currentIndex: _selectedIndex,
           onTap: _onTabSelected,

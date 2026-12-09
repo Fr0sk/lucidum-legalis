@@ -27,13 +27,13 @@ class AddMenu extends StatelessWidget {
         child: Column(
           children: [
             ListTile(
-              title: Text('Add Client'.tr()),
+              title: Text('Add Client'.tr(context: context)),
               leading: constants.AppIcons.addClient,
               onTap: onAddClient,
             ),
             const Divider(height: 0),
             ListTile(
-              title: Text('Add Lawsuite'.tr()),
+              title: Text('Add Lawsuite'.tr(context: context)),
               leading: constants.AppIcons.addLawsuite,
               onTap: onAddLawsuite,
             ),

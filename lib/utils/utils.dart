@@ -32,9 +32,9 @@ class Copy {
       }
       final replace = await YesNoDialog.show(
         context: context,
-        title: 'Replace File?'.tr(),
+        title: 'Replace File?'.tr(context: context),
         description: 'The destination already has a file named {}. Replace it?'
-            .tr(args: [p.basename(dest.path)]),
+            .tr(context: context, args: [p.basename(dest.path)]),
       );
       if (replace) {
         break;
@@ -46,7 +46,7 @@ class Copy {
       final newName = await TextInputDialog.show(
         context: context,
         defaultText: p.basename(source.path),
-        title: 'Enter a new name for {}'.tr(args: [p.basename(source.path)]),
+        title: 'Enter a new name for {}'.tr(context: context, args: [p.basename(source.path)]),
       );
       if (newName == null || newName.isEmpty) {
         return;

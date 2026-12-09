@@ -4,13 +4,13 @@ class _ClientTab extends StatelessWidget {
   final int lawsuiteId;
   final List<Client> clients;
 
-  const _ClientTab({super.key, required this.lawsuiteId, required this.clients});
+  const _ClientTab({required this.lawsuiteId, required this.clients});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        _ClientRow(name: 'Name'.tr(), createdAt: 'Created At'.tr()),
+        _ClientRow(name: 'Name'.tr(context: context), createdAt: 'Created At'.tr(context: context)),
         const Divider(),
         Expanded(
           child: ListView.builder(

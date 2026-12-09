@@ -40,7 +40,7 @@ class OmniboxListTileLawsuitFile extends OmniboxListTileBase {
         trailing: SizedBox(
           height: double.infinity,
           child: Tooltip(
-            message: 'Open lawsuit'.tr(),
+            message: 'Open lawsuit'.tr(context: context),
             child: OutlinedButton(
                 onPressed: onOpenLawsuit,
                 child: IconUtils.lawsuiteIcon(lawsuit.state)),

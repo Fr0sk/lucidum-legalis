@@ -12,35 +12,41 @@ import 'package:lucidum_legalis/widgets/tab_panel.dart';
 import 'omnibox/omnibox.dart';
 import 'widgets/sidebar/sidebar.dart';
 
-class MainPage extends StatelessWidget {
+class MainPage extends StatefulWidget {
+  const MainPage({super.key});
+
+  @override
+  State<MainPage> createState() => _MainPageState();
+}
+
+class _MainPageState extends State<MainPage> {
   final _tabHeaderKey = GlobalKey();
   final _tabBodies = <TabState, Widget>{};
   final _showSettings = ValueNotifier<bool>(false);
+  late final VoidCallback _tabsListener = _syncTabBodies;
 
-  MainPage({super.key}){
-    api.tabs.addListener(() {
-      // If a new tab was open
-      if (api.tabs.length > _tabBodies.length) {
-        for (final tab in api.tabs.value) {
-          // If the _tabBodies dictionary does not contain this tab
-          if (!_tabBodies.keys.contains(tab)) {
-            _tabBodies[tab] = _createTabBodyFromState(tab);
-          }
-        }
-        // If a tab was removed
-      } else if (api.tabs.length < _tabBodies.length) {
-        var idx = 0;
-        while (idx < _tabBodies.keys.length) {
-          // If the tab in _tabBodies does not exist in the api.tabs
-          final tab = _tabBodies.keys.elementAt(idx);
-          if (!api.tabs.contains(tab)) {
-            _tabBodies.remove(tab);
-          } else {
-            idx++;
-          }
-        }
-      }
-    });
+  @override
+  void initState() {
+    super.initState();
+    _syncTabBodies();
+    api.tabs.addListener(_tabsListener);
+  }
+
+  @override
+  void dispose() {
+    api.tabs.removeListener(_tabsListener);
+    _showSettings.dispose();
+    super.dispose();
+  }
+
+  void _syncTabBodies() {
+    final tabs = api.tabs.value;
+
+    for (final tab in tabs) {
+      _tabBodies.putIfAbsent(tab, () => _createTabBodyFromState(tab));
+    }
+
+    _tabBodies.removeWhere((tab, _) => !tabs.contains(tab));
   }
 
   Widget _createTabBodyFromState(TabState state) {

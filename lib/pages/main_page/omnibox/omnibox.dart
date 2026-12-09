@@ -94,7 +94,7 @@ class Omnibox extends StatelessWidget {
                                     canToggleListenable:
                                         controller.allowClients,
                                     avatar: AppIcons.client,
-                                    label: Text('Clients'.tr()),
+                                    label: Text('Clients'.tr(context: context)),
                                     onPressed: () {
                                       controller.toggleSearchClients();
                                       _focusNode.requestFocus();
@@ -106,7 +106,7 @@ class Omnibox extends StatelessWidget {
                                     canToggleListenable:
                                         controller.allowLawsuits,
                                     avatar: AppIcons.lawsuit,
-                                    label: Text('Lawsuites'.tr()),
+                                    label: Text('Lawsuites'.tr(context: context)),
                                     onPressed: () {
                                       controller.toggleSearchLawsuits();
                                       _focusNode.requestFocus();
@@ -117,7 +117,7 @@ class Omnibox extends StatelessWidget {
                                     valueListenable: controller.searchFiles,
                                     canToggleListenable: controller.allowFiles,
                                     avatar: AppIcons.files,
-                                    label: Text('Files'.tr()),
+                                    label: Text('Files'.tr(context: context)),
                                     onPressed: () {
                                       controller.toggleSearchFiles();
                                       _focusNode.requestFocus();
