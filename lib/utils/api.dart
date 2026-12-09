@@ -122,13 +122,31 @@ class Api {
   }
 
   Future<int> createLawsuite() async {
-    final id = await userDatabase.lawsuiteDao.insertLawsuite(
-      LawsuitesCompanion.insert(
-        name: 'New Lawsuite'.tr(),
-        state: LawsuiteState.open,
-        createdAt: DateTime.now(),
-      ),
-    );
+    final id = await userDatabase.transaction(() async {
+      if (!appSettings.fillEmptyLawsuiteIds.value) {
+        return userDatabase.lawsuiteDao.insertLawsuite(
+          LawsuitesCompanion.insert(
+            name: 'New Lawsuite'.tr(),
+            state: LawsuiteState.open,
+            createdAt: DateTime.now(),
+          ),
+        );
+      }
+
+      final nextId = await userDatabase.lawsuiteDao.nextFreeId();
+
+      await userDatabase.lawsuiteDao.insertLawsuite(
+        LawsuitesCompanion.insert(
+          id: Value(nextId),
+          name: 'New Lawsuite'.tr(),
+          state: LawsuiteState.open,
+          createdAt: DateTime.now(),
+        ),
+      );
+
+      return nextId;
+    });
+
     await AppDirectories.getLawsuiteDir(id: id).create(recursive: true);
     return id;
   }
@@ -269,8 +287,14 @@ class Api {
   Future<bool> deleteClient(Client client) async =>
       (await userDatabase.clientDao.deleteClient(client)) == 1;
 
-  Future<bool> deleteLawsuite(Lawsuite lawsuite) async =>
-      (await userDatabase.lawsuiteDao.deleteLawsuite(lawsuite)) == 1;
+  Future<bool> deleteLawsuite(Lawsuite lawsuite) async {
+    final dir = AppDirectories.getLawsuiteDir(id: lawsuite.id);
+    if (await dir.exists()) {
+      await dir.delete(recursive: true);
+    }
+
+    return (await userDatabase.lawsuiteDao.deleteLawsuite(lawsuite)) == 1;
+  }
 
   Future<bool> associateClientLawsuiteByIds(
           int clientId, int lawsuiteId) async =>

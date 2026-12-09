@@ -5,12 +5,14 @@ import 'package:lucidum_legalis/main.dart';
 class AppSettings {
   static const checkForUpdatesKey = 'checkForUpdates';
   static const saveOpenTabsKey = 'saveOpenTabs';
+  static const fillEmptyLawsuiteIdsKey = 'fillEmptyLawsuiteIds';
   static const openTabsKey = 'openTabs';
   static const openTabsHistoryKey = 'openTabsHistory';
   static const isWindowMaximizedKey = 'isWindowMaximized';
 
   late final checkForUpdates = ValueNotifier<bool>(true);
   late final saveOpenTabs = ValueNotifier<bool>(true);
+  late final fillEmptyLawsuiteIds = ValueNotifier<bool>(true);
   late final openTabs = ValueNotifier<String>('');
   late final openTabsHistory = ValueNotifier<String>('');
   late final isWindowMaximized = ValueNotifier<bool>(false);
@@ -42,6 +44,16 @@ class AppSettings {
     saveOpenTabs.addListener(() async => await _putBool(
           key: saveOpenTabsKey,
           value: saveOpenTabs.value,
+        ));
+
+    // Fill empty lawsuit IDs
+    fillEmptyLawsuiteIds.value = await _getBool(
+      key: fillEmptyLawsuiteIdsKey,
+      onNull: true,
+    );
+    fillEmptyLawsuiteIds.addListener(() async => await _putBool(
+          key: fillEmptyLawsuiteIdsKey,
+          value: fillEmptyLawsuiteIds.value,
         ));
 
     // Open tabs

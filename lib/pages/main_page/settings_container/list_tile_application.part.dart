@@ -31,6 +31,28 @@ class _ListTileApplication extends StatelessWidget {
               const Spacer(),
             ],
           ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: ValueListenableBuilder<bool>(
+                  valueListenable: appSettings.fillEmptyLawsuiteIds,
+                  builder: (_, fillEmpty, child) => SizedBox(
+                    width: 400,
+                    child: CheckboxListTile(
+                        title: Text(
+                            'Fill empty lawsuit IDs'.tr(context: context)),
+                        value: fillEmpty,
+                        onChanged: (enabled) =>
+                            appSettings.fillEmptyLawsuiteIds.value =
+                                enabled ?? false),
+                  ),
+                ),
+              ),
+              const Spacer(),
+            ],
+          ),
         ],
       ),
     );

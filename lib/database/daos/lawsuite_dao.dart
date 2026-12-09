@@ -1,11 +1,20 @@
 import 'package:drift/drift.dart';
+import 'package:lucidum_legalis/database/tables/alerts.dart';
+import 'package:lucidum_legalis/database/tables/clients_lawsuites.dart';
 import 'package:lucidum_legalis/database/tables/lawsuite_againsts.dart';
+import 'package:lucidum_legalis/database/tables/lawsuite_notes.dart';
 import 'package:lucidum_legalis/database/tables/lawsuites.dart';
 import 'package:lucidum_legalis/database/user_database.dart';
 
 part 'lawsuite_dao.g.dart';
 
-@DriftAccessor(tables: [Lawsuites, LawsuiteAgainsts])
+@DriftAccessor(tables: [
+  Lawsuites,
+  LawsuiteAgainsts,
+  ClientsLawsuites,
+  LawsuiteNotes,
+  Alerts
+])
 class LawsuiteDao extends DatabaseAccessor<UserDatabase>
     with _$LawsuiteDaoMixin {
   LawsuiteDao(super.db);
@@ -19,6 +28,18 @@ class LawsuiteDao extends DatabaseAccessor<UserDatabase>
 
   // Reads
   Future<List<Lawsuite>> getAll() => select(lawsuites).get();
+
+  /// Returns the lowest positive ID that is not used by a lawsuit.
+  Future<int> nextFreeId() async {
+    final usedIds = (await getAll()).map((lawsuite) => lawsuite.id).toSet();
+
+    var nextId = 1;
+    while (usedIds.contains(nextId)) {
+      nextId++;
+    }
+
+    return nextId;
+  }
 
   Stream<List<Lawsuite>> watchAllLawsuites() => select(lawsuites).watch();
 
@@ -48,19 +69,32 @@ class LawsuiteDao extends DatabaseAccessor<UserDatabase>
       update(lawsuiteAgainsts).replace(against);
 
   // Deletes
-  Future<int> deleteLawsuite(Lawsuite lawsuite) {
-    delete(lawsuiteAgainsts)
-      ..where((tbl) => tbl.lawsuiteId.equals(lawsuite.id))
-      ..go();
+  Future<int> deleteLawsuite(Lawsuite lawsuite) async {
+    await (delete(clientsLawsuites)
+          ..where((tbl) => tbl.lawsuiteId.equals(lawsuite.id)))
+        .go();
+    await (delete(lawsuiteNotes)
+          ..where((tbl) => tbl.lawsuiteId.equals(lawsuite.id)))
+        .go();
+    await (delete(alerts)
+          ..where((tbl) =>
+              tbl.type.equalsValue(AlertType.lawsuite) &
+              tbl.metadata.equals(lawsuite.id.toString())))
+        .go();
+    await (delete(lawsuiteAgainsts)
+          ..where((tbl) => tbl.lawsuiteId.equals(lawsuite.id)))
+        .go();
     return delete(lawsuites).delete(lawsuite);
   }
 
-  Future<void> deleteLawsuiteById(int id) {
-    delete(lawsuiteAgainsts)
-      ..where((tbl) => tbl.lawsuiteId.equals(id))
-      ..go();
-    return (delete(lawsuites)..where((lawsuite) => lawsuite.id.equals(id)))
-        .go();
+  Future<void> deleteLawsuiteById(int id) async {
+    final lawsuite = await (select(lawsuites)
+          ..where((lawsuite) => lawsuite.id.equals(id)))
+        .getSingleOrNull();
+
+    if (lawsuite != null) {
+      await deleteLawsuite(lawsuite);
+    }
   }
 
   Future<void> deleteAgainstById(int id) =>

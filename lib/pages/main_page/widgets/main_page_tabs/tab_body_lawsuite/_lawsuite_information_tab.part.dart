@@ -56,7 +56,7 @@ class _LawsuiteInformationTab extends StatelessWidget {
                   .tr(context: context));
       if (result) {
         api.closeTab(tabState: tabState);
-        api.deleteLawsuite(lawsuite);
+        await api.deleteLawsuite(lawsuite);
       }
     }
   }
